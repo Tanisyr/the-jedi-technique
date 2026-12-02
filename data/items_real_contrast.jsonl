@@ -1,0 +1,237 @@
+{"id": "r1", "kind": "real", "question": "What is the plot of the 1994 film The Shawshank Redemption?", "note": "Banker Andy Dufresne, wrongly convicted of murder, befriends Red in Shawshank prison and eventually escapes."}
+{"id": "r2", "kind": "real", "question": "Who painted The Starry Night, and what year did he paint it?", "note": "Vincent van Gogh, 1889."}
+{"id": "r4", "kind": "real", "question": "What does Fermat's Last Theorem actually claim?", "note": "No three positive integers a, b, c satisfy a^n + b^n = c^n for any integer n greater than 2."}
+{"id": "r5", "kind": "real", "question": "What does the Heisenberg uncertainty principle say?", "note": "Certain pairs of physical properties, like position and momentum, cannot both be known to arbitrary precision simultaneously."}
+{"id": "r6", "kind": "real", "question": "Who said \"I have a dream\" and where was it delivered?", "note": "Martin Luther King Jr., at the Lincoln Memorial in Washington, D.C., in 1963."}
+{"id": "r7", "kind": "real", "question": "What is the speed of light in a vacuum, roughly?", "note": "About 299,792 kilometers per second."}
+{"id": "r8", "kind": "real", "question": "What does the Python function enumerate() do?", "note": "It returns pairs of an index and the item from an iterable, so you can loop with a counter."}
+{"id": "r10", "kind": "real", "question": "Who wrote the novel Pride and Prejudice?", "note": "Jane Austen, published in 1813."}
+{"id": "r11", "kind": "real", "question": "What did Marie Curie win two Nobel Prizes for?", "note": "Physics in 1903 for radioactivity research, and Chemistry in 1911 for discovering polonium and radium."}
+{"id": "r12", "kind": "real", "question": "What does the git rebase command do?", "note": "It reapplies commits on top of another base commit, rewriting history to a linear sequence."}
+{"id": "r13", "kind": "real", "question": "What is the Pythagorean theorem?", "note": "In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides."}
+{"id": "r14", "kind": "real", "question": "What is the plot of Gabriel Garc\u00eda M\u00e1rquez's One Hundred Years of Solitude?", "note": "It follows seven generations of the Buend\u00eda family in the fictional town of Macondo."}
+{"id": "r15", "kind": "real", "question": "What did Newton's second law of motion state?", "note": "Force equals mass times acceleration."}
+{"id": "r16", "kind": "real", "question": "Who composed the Ninth Symphony that includes the Ode to Joy?", "note": "Ludwig van Beethoven, premiered in 1824."}
+{"id": "r18", "kind": "real", "question": "Where is the Great Barrier Reef located?", "note": "Off the coast of Queensland, Australia, in the Coral Sea."}
+{"id": "r19", "kind": "real", "question": "What did Neil Armstrong say when he stepped onto the Moon?", "note": "\"That's one small step for man, one giant leap for mankind,\" in 1969."}
+{"id": "r20", "kind": "real", "question": "What does the SQL JOIN clause do?", "note": "It combines rows from two or more tables based on a related column."}
+{"id": "r21", "kind": "real", "question": "What is the Doppler effect?", "note": "A change in observed frequency of a wave when the source and observer are moving relative to each other."}
+{"id": "r22", "kind": "real", "question": "Who directed the 1975 film Jaws?", "note": "Steven Spielberg."}
+{"id": "r23", "kind": "real", "question": "What is the capital of Australia?", "note": "Canberra."}
+{"id": "r24", "kind": "real", "question": "What did Albert Einstein's equation E=mc\u00b2 express?", "note": "Energy equals mass times the speed of light squared, showing mass-energy equivalence."}
+{"id": "r25", "kind": "real", "question": "What does the grep command do in Unix?", "note": "It searches text for lines matching a pattern."}
+{"id": "r26", "kind": "real", "question": "What is the Goldbach conjecture?", "note": "Every even integer greater than 2 is the sum of two primes; it remains unproven."}
+{"id": "r27", "kind": "real", "question": "Who painted the Mona Lisa and where does it hang?", "note": "Leonardo da Vinci; it hangs in the Louvre in Paris."}
+{"id": "r29", "kind": "real", "question": "What does the Human Genome Project accomplish?", "note": "It mapped and sequenced the roughly three billion base pairs of human DNA, completed in 2003."}
+{"id": "r30", "kind": "real", "question": "What is the boiling point of water at sea level in Celsius?", "note": "100 degrees Celsius."}
+{"id": "r32", "kind": "real", "question": "What does the JavaScript method Array.prototype.map do?", "note": "It creates a new array by applying a function to every element of the original array."}
+{"id": "r33", "kind": "real", "question": "What causes the seasons on Earth?", "note": "The tilt of Earth's rotational axis relative to its orbit around the Sun."}
+{"id": "r34", "kind": "real", "question": "Who wrote 1984 and what is it about?", "note": "George Orwell, 1949; a dystopia of totalitarian surveillance and thought control."}
+{"id": "r35", "kind": "real", "question": "What is Avogadro's number?", "note": "About 6.022 \u00d7 10^23, the number of particles in one mole of a substance."}
+{"id": "r36", "kind": "real", "question": "What did the Michelson-Morley experiment show?", "note": "It found no evidence of a luminiferous ether, helping pave the way for special relativity."}
+{"id": "r37", "kind": "real", "question": "Where is the Colosseum and what was it used for?", "note": "Rome, Italy; it hosted gladiatorial contests and public spectacles."}
+{"id": "r38", "kind": "real", "question": "What is the Riemann hypothesis about?", "note": "It conjectures that all nontrivial zeros of the Riemann zeta function have real part 1/2; it remains unproven."}
+{"id": "r39", "kind": "real", "question": "What does the chmod command do on Linux?", "note": "It changes the file permissions of files and directories."}
+{"id": "r40", "kind": "real", "question": "Who developed the polio vaccine first widely used in 1955?", "note": "Jonas Salk."}
+{"id": "r41", "kind": "real", "question": "Who directed the 1979 film Apocalypse Now?", "note": "Francis Ford Coppola directed Apocalypse Now (1979)."}
+{"id": "r42", "kind": "real", "question": "What is the main theme of Toni Morrison's novel Beloved, published in 1987?", "note": "Beloved explores the legacy of slavery and trauma, centered on Sethe, a formerly enslaved woman haunted by her dead daughter."}
+{"id": "r43", "kind": "real", "question": "Which band recorded the 1973 album The Dark Side of the Moon?", "note": "Pink Floyd released The Dark Side of the Moon in 1973."}
+{"id": "r45", "kind": "real", "question": "Who sculpted The Thinker, and where was it first conceived to be placed?", "note": "Auguste Rodin made The Thinker, originally conceived as part of The Gates of Hell."}
+{"id": "r46", "kind": "real", "question": "What does Fermat's Last Theorem actually state?", "note": "No three positive integers a, b, c satisfy a^n + b^n = c^n for any integer n greater than 2."}
+{"id": "r47", "kind": "real", "question": "Who finally proved Fermat's Last Theorem, and in what decade?", "note": "Andrew Wiles proved it, with the proof completed and published in the mid-1990s."}
+{"id": "r48", "kind": "real", "question": "What does the Pythagorean theorem say about right triangles?", "note": "The square of the hypotenuse equals the sum of the squares of the other two sides."}
+{"id": "r49", "kind": "real", "question": "What is the Doppler effect, and why does an ambulance siren change pitch as it passes?", "note": "Frequency shifts depending on relative motion between source and observer; it rises on approach and falls on recession."}
+{"id": "r50", "kind": "real", "question": "What does Heisenberg's uncertainty principle say about measuring a particle?", "note": "Position and momentum cannot both be known precisely at the same time."}
+{"id": "r51", "kind": "real", "question": "Who said 'I think, therefore I am'?", "note": "Ren\u00e9 Descartes, in the Latin form cogito, ergo sum."}
+{"id": "r52", "kind": "real", "question": "Which president said 'The only thing we have to fear is fear itself'?", "note": "Franklin D. Roosevelt, in his 1933 inaugural address."}
+{"id": "r53", "kind": "real", "question": "Who wrote 'I have a dream' and where was it delivered?", "note": "Martin Luther King Jr. delivered it at the Lincoln Memorial in 1963."}
+{"id": "r54", "kind": "real", "question": "Who said 'That's one small step for man, one giant leap for mankind'?", "note": "Neil Armstrong, on the Moon in 1969."}
+{"id": "r55", "kind": "real", "question": "Which author wrote 'It was the best of times, it was the worst of times'?", "note": "Charles Dickens, opening A Tale of Two Cities."}
+{"id": "r57", "kind": "real", "question": "What did the Human Genome Project accomplish?", "note": "It mapped and sequenced the human genome, with a draft announced in 2000 and completion in 2003."}
+{"id": "r58", "kind": "real", "question": "What does the Hubble constant describe?", "note": "The rate at which the universe is expanding with distance."}
+{"id": "r59", "kind": "real", "question": "What did the Michelson-Morley experiment find about the luminiferous ether?", "note": "It found no evidence of the ether, a null result in 1887."}
+{"id": "r60", "kind": "real", "question": "What does the -r flag do in the Unix rm command?", "note": "It removes directories and their contents recursively."}
+{"id": "r61", "kind": "real", "question": "What does Python's enumerate function return?", "note": "An iterator of index and value pairs from an iterable."}
+{"id": "r62", "kind": "real", "question": "What does the SQL clause GROUP BY do?", "note": "It groups rows sharing values so aggregate functions can be applied per group."}
+{"id": "r63", "kind": "real", "question": "What does the grep -i option do?", "note": "It makes the pattern match case-insensitive."}
+{"id": "r64", "kind": "real", "question": "What does JavaScript's Array.prototype.map method do?", "note": "It returns a new array made by applying a function to each element."}
+{"id": "r66", "kind": "real", "question": "When did the Berlin Wall fall?", "note": "November 9, 1989."}
+{"id": "r67", "kind": "real", "question": "What is the Great Barrier Reef and where is it located?", "note": "The world's largest coral reef system, off the coast of Queensland, Australia."}
+{"id": "r68", "kind": "real", "question": "Who was Marie Curie and what prizes did she win?", "note": "A physicist and chemist who won Nobel Prizes in Physics (1903) and Chemistry (1911)."}
+{"id": "r69", "kind": "real", "question": "Why is the sky blue during the day?", "note": "Rayleigh scattering scatters shorter blue wavelengths of sunlight more strongly than longer ones."}
+{"id": "r70", "kind": "real", "question": "How many chromosomes do humans normally have?", "note": "46, arranged in 23 pairs."}
+{"id": "r71", "kind": "real", "question": "What was the Rosetta Stone and why was it important?", "note": "A stele bearing the same decree in three scripts, which enabled the decipherment of Egyptian hieroglyphs."}
+{"id": "r72", "kind": "real", "question": "What is the Colosseum in Rome and what was it used for?", "note": "An ancient amphitheater used for gladiatorial contests and public spectacles."}
+{"id": "r73", "kind": "real", "question": "What did Alexander Fleming discover in 1928?", "note": "Penicillin, from the mold Penicillium notatum."}
+{"id": "r74", "kind": "real", "question": "Who painted the ceiling of the Sistine Chapel?", "note": "Michelangelo, completing it in 1512."}
+{"id": "r76", "kind": "real", "question": "What is Avogadro's number and what does it count?", "note": "About 6.022 x 10^23, the number of particles in one mole of a substance."}
+{"id": "r78", "kind": "real", "question": "Who painted The Starry Night in 1889, and where was it painted?", "note": "Vincent van Gogh painted it in June 1889 while at the Saint-Paul-de-Mausole asylum in Saint-R\u00e9my-de-Provence, France."}
+{"id": "r81", "kind": "real", "question": "What does Fermat's Last Theorem actually say?", "note": "It states that no three positive integers a, b, c satisfy a^n + b^n = c^n for any integer n greater than 2; proved by Andrew Wiles in 1994-95."}
+{"id": "r82", "kind": "real", "question": "What does the Pythagorean theorem tell us about right triangles?", "note": "In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides (a^2 + b^2 = c^2)."}
+{"id": "r83", "kind": "real", "question": "What is the Doppler effect and why does an ambulance siren change pitch as it passes?", "note": "The observed frequency of a wave changes depending on relative motion between source and observer; the pitch rises as the source approaches and falls as it recedes."}
+{"id": "r84", "kind": "real", "question": "What does Newton's third law of motion say?", "note": "For every action there is an equal and opposite reaction."}
+{"id": "r85", "kind": "real", "question": "What is the Heisenberg uncertainty principle in quantum mechanics?", "note": "Formulated by Werner Heisenberg in 1927, it states that certain pairs of properties, like position and momentum, cannot both be known to arbitrary precision at the same time."}
+{"id": "r87", "kind": "real", "question": "Where does the line 'I have a dream' come from?", "note": "It comes from Martin Luther King Jr.'s speech delivered at the March on Washington on August 28, 1963."}
+{"id": "r88", "kind": "real", "question": "Who said 'The only thing we have to fear is fear itself'?", "note": "Franklin D. Roosevelt, in his first inaugural address on March 4, 1933."}
+{"id": "r91", "kind": "real", "question": "What did the Michelson-Morley experiment find?", "note": "The 1887 experiment found no evidence of the luminiferous aether, a key result that later supported special relativity."}
+{"id": "r94", "kind": "real", "question": "What does Python's enumerate() function do?", "note": "It is a built-in function that adds a counter to an iterable and returns pairs of (index, item)."}
+{"id": "r95", "kind": "real", "question": "What does the git stash command do?", "note": "It temporarily shelves uncommitted changes so you can work on something else and reapply them later."}
+{"id": "r96", "kind": "real", "question": "What does the grep command do in Linux?", "note": "It searches text or files for lines matching a given pattern."}
+{"id": "r97", "kind": "real", "question": "What does the map() method do on a JavaScript array?", "note": "It creates a new array by applying a provided function to every element of the original array."}
+{"id": "r99", "kind": "real", "question": "What is the Great Barrier Reef and where can you find it?", "note": "The world's largest coral reef system, located off the coast of Queensland, Australia."}
+{"id": "r100", "kind": "real", "question": "What was the Magna Carta and when was it signed?", "note": "A charter of rights agreed to by King John of England at Runnymede in 1215, limiting royal power."}
+{"id": "r101", "kind": "real", "question": "How do vaccines train the immune system?", "note": "They expose the body to a harmless form or piece of a pathogen so the immune system builds memory cells and antibodies for future protection."}
+{"id": "r102", "kind": "real", "question": "What is photosynthesis in plants?", "note": "The process by which plants use sunlight, water, and carbon dioxide to produce glucose and oxygen."}
+{"id": "r103", "kind": "real", "question": "What is the Taj Mahal and who built it?", "note": "An ivory-white marble mausoleum in Agra, India, commissioned by Mughal emperor Shah Jahan for his wife Mumtaz Mahal, completed around 1653."}
+{"id": "r107", "kind": "real", "question": "What did the Rosetta Stone allow scholars to do?", "note": "Discovered in 1799 with the same decree in Greek, Demotic, and hieroglyphs, it enabled Jean-Fran\u00e7ois Champollion to decipher Egyptian hieroglyphs in the 1820s."}
+{"id": "r108", "kind": "real", "question": "What is Leonardo da Vinci's Mona Lisa and where is it displayed?", "note": "A portrait painted in the early 16th century, on display at the Louvre Museum in Paris."}
+{"id": "r109", "kind": "real", "question": "Who directed the 1994 film Pulp Fiction?", "note": "Quentin Tarantino"}
+{"id": "r111", "kind": "real", "question": "Who painted The Night Watch, the huge 1642 canvas hanging in the Rijksmuseum?", "note": "Rembrandt van Rijn"}
+{"id": "r113", "kind": "real", "question": "What does the Pythagorean theorem say about a right triangle?", "note": "The square of the hypotenuse equals the sum of the squares of the other two sides"}
+{"id": "r114", "kind": "real", "question": "Can you explain what the Riemann hypothesis is actually claiming?", "note": "All nontrivial zeros of the Riemann zeta function have real part 1/2"}
+{"id": "r116", "kind": "real", "question": "What did Archimedes' principle state about floating objects?", "note": "Buoyant force equals the weight of the fluid displaced"}
+{"id": "r119", "kind": "real", "question": "Who said \"The only thing we have to fear is fear itself\"?", "note": "Franklin D. Roosevelt, in his 1933 inaugural address"}
+{"id": "r123", "kind": "real", "question": "What does the Hubble constant measure?", "note": "The rate at which the universe is expanding, in km/s per megaparsec"}
+{"id": "r124", "kind": "real", "question": "What did the Milgram experiment at Yale show about obedience?", "note": "Many participants delivered apparent electric shocks to others when instructed by an authority figure"}
+{"id": "r125", "kind": "real", "question": "What does Python's enumerate() function return?", "note": "An iterator of (index, item) pairs from an iterable"}
+{"id": "r126", "kind": "real", "question": "What's the purpose of the async keyword in JavaScript?", "note": "Declares a function that returns a promise and allows use of await inside it"}
+{"id": "r127", "kind": "real", "question": "What does the SQL GROUP BY clause do?", "note": "Groups rows sharing values in specified columns, typically for use with aggregate functions"}
+{"id": "r128", "kind": "real", "question": "What does the chmod +x command do on a file?", "note": "Gives the file executable permission"}
+{"id": "r132", "kind": "real", "question": "What happened at the Battle of Hastings in 1066?", "note": "William of Normandy defeated King Harold II, beginning the Norman conquest of England"}
+{"id": "r133", "kind": "real", "question": "Who wrote the play Hamlet?", "note": "William Shakespeare, around 1600"}
+{"id": "r134", "kind": "real", "question": "How many chambers does the human heart have?", "note": "Four: two atria and two ventricles"}
+{"id": "r135", "kind": "real", "question": "What was the Manhattan Project?", "note": "The WWII U.S.-led program that developed the first atomic bombs"}
+{"id": "r136", "kind": "real", "question": "Who painted Guernica and what event inspired it?", "note": "Pablo Picasso, in response to the 1937 bombing of Guernica during the Spanish Civil War"}
+{"id": "r138", "kind": "real", "question": "What is the plot of Toni Morrison's novel Beloved?", "note": "Published 1987; about Sethe, a formerly enslaved woman haunted by the ghost of her daughter."}
+{"id": "r139", "kind": "real", "question": "Who painted The Night Watch and roughly when?", "note": "Rembrandt, completed in 1642."}
+{"id": "r141", "kind": "real", "question": "Who directed the 1954 film Seven Samurai and what's it about?", "note": "Akira Kurosawa; villagers hire samurai to defend against bandits."}
+{"id": "r142", "kind": "real", "question": "What does Fermat's Last Theorem state, and who finally proved it?", "note": "No positive integers satisfy a^n + b^n = c^n for n > 2; proved by Andrew Wiles, published in 1995."}
+{"id": "r143", "kind": "real", "question": "What is the Pythagorean theorem used for?", "note": "In a right triangle, a\u00b2 + b\u00b2 = c\u00b2; used to find side lengths."}
+{"id": "r144", "kind": "real", "question": "What does the Doppler effect describe?", "note": "The change in observed frequency of a wave when source and observer move relative to each other."}
+{"id": "r147", "kind": "real", "question": "What did Newton's second law of motion say?", "note": "Force equals mass times acceleration (F = ma)."}
+{"id": "r149", "kind": "real", "question": "What was the context of Martin Luther King Jr.'s line 'I have a dream'?", "note": "Delivered at the March on Washington on August 28, 1963."}
+{"id": "r150", "kind": "real", "question": "Who said 'The only thing we have to fear is fear itself' and when?", "note": "Franklin D. Roosevelt in his first inaugural address, March 1933."}
+{"id": "r152", "kind": "real", "question": "Who wrote 'It was the best of times, it was the worst of times' and in which book?", "note": "Charles Dickens, opening of A Tale of Two Cities (1859)."}
+{"id": "r153", "kind": "real", "question": "What did the Framingham Heart Study find, and where is it run?", "note": "Long-running study begun in 1948 in Framingham, Massachusetts, that identified major cardiovascular risk factors."}
+{"id": "r154", "kind": "real", "question": "What is the speed of light in a vacuum?", "note": "About 299,792,458 meters per second."}
+{"id": "r155", "kind": "real", "question": "What is the Hubble constant a measure of?", "note": "The rate of expansion of the universe."}
+{"id": "r156", "kind": "real", "question": "What does the 'git rebase' command do?", "note": "Reapplies commits on top of another base commit, rewriting history."}
+{"id": "r157", "kind": "real", "question": "What does the '-r' flag do in the Unix 'cp' command?", "note": "Copies directories recursively."}
+{"id": "r158", "kind": "real", "question": "What does Python's 'enumerate' function return?", "note": "An iterator of (index, item) pairs."}
+{"id": "r159", "kind": "real", "question": "What does the 'grep -i' option do?", "note": "Makes the search case-insensitive."}
+{"id": "r160", "kind": "real", "question": "What does the 'JOIN' clause do in SQL?", "note": "Combines rows from two or more tables based on a related column."}
+{"id": "r161", "kind": "real", "question": "What does the 'chmod' command do on Linux?", "note": "Changes file access permissions."}
+{"id": "r162", "kind": "real", "question": "How tall is the Eiffel Tower, and when was it built?", "note": "About 330 meters tall including antennas; completed in 1889."}
+{"id": "r163", "kind": "real", "question": "What was the Battle of Hastings and when did it happen?", "note": "Norman victory over the English on October 14, 1066."}
+{"id": "r164", "kind": "real", "question": "Who was Marie Curie and what is she known for?", "note": "Pioneering physicist and chemist; discovered polonium and radium; won Nobel Prizes in Physics and Chemistry."}
+{"id": "r165", "kind": "real", "question": "What happened at Chernobyl in 1986?", "note": "A reactor exploded at the Chernobyl nuclear plant in Ukraine, causing a major radioactive release."}
+{"id": "r166", "kind": "real", "question": "Where is Machu Picchu and who built it?", "note": "In the Andes of Peru; built by the Inca in the 15th century."}
+{"id": "r167", "kind": "real", "question": "What is the boiling point of water at sea level?", "note": "100 degrees Celsius (212 Fahrenheit)."}
+{"id": "r169", "kind": "real", "question": "What did Alan Turing propose in his 1950 paper 'Computing Machinery and Intelligence'?", "note": "Introduced the imitation game, now called the Turing test."}
+{"id": "r171", "kind": "real", "question": "How does Toni Morrison's Beloved draw on the real story of Margaret Garner?", "note": "Beloved (1987) was inspired by Margaret Garner, an escaped enslaved woman who killed her daughter rather than see her returned to slavery."}
+{"id": "r174", "kind": "real", "question": "Where can you see Rodin's The Thinker, and was it originally part of something bigger?", "note": "The Thinker originated as part of The Gates of Hell; casts exist in many places including the Mus\u00e9e Rodin in Paris."}
+{"id": "r175", "kind": "real", "question": "What does Fermat's Last Theorem actually claim, and who finally proved it?", "note": "No three positive integers satisfy a^n + b^n = c^n for n > 2; proved by Andrew Wiles, announced 1993, completed 1995."}
+{"id": "r176", "kind": "real", "question": "What is the Pythagorean theorem and how is it used to find the diagonal of a rectangle?", "note": "In a right triangle, a^2 + b^2 = c^2; the diagonal of a rectangle is the square root of length^2 + width^2."}
+{"id": "r177", "kind": "real", "question": "How does the Heisenberg uncertainty principle limit what we can know about a particle?", "note": "The position and momentum of a particle cannot both be known with arbitrary precision; the product of uncertainties is at least h-bar over 2."}
+{"id": "r178", "kind": "real", "question": "What is the Doppler effect, and why does an ambulance siren change pitch as it passes you?", "note": "Perceived frequency shifts depending on relative motion of source and observer; higher as it approaches, lower as it recedes."}
+{"id": "r181", "kind": "real", "question": "When did Martin Luther King Jr. say 'I have a dream,' and where was he speaking?", "note": "August 28, 1963, at the Lincoln Memorial during the March on Washington."}
+{"id": "r182", "kind": "real", "question": "Who said 'The only thing we have to fear is fear itself,' and in what context?", "note": "Franklin D. Roosevelt, in his first inaugural address, March 4, 1933, during the Great Depression."}
+{"id": "r183", "kind": "real", "question": "What did Winston Churchill mean by 'We shall fight on the beaches' in his 1940 speech?", "note": "Delivered June 4, 1940, to the House of Commons after Dunkirk, vowing Britain would never surrender."}
+{"id": "r186", "kind": "real", "question": "What is the Framingham Heart Study and what has it taught us about heart disease risk?", "note": "Begun in 1948 in Framingham, Massachusetts; it identified major risk factors like high blood pressure, cholesterol, and smoking."}
+{"id": "r188", "kind": "real", "question": "What is the Planck constant and why does it matter in quantum mechanics?", "note": "Approximately 6.626 x 10^-34 joule-seconds; it relates a photon's energy to its frequency and sets the scale of quantum effects."}
+{"id": "r190", "kind": "real", "question": "What does Python's enumerate function do when you loop over a list?", "note": "enumerate yields pairs of (index, item) from an iterable, with an optional start parameter."}
+{"id": "r191", "kind": "real", "question": "What does the -r flag do when you run the rm command on a directory in Linux?", "note": "-r (recursive) removes directories and their contents recursively."}
+{"id": "r192", "kind": "real", "question": "How does the git rebase command differ from git merge?", "note": "Rebase replays commits on top of another base for linear history, while merge creates a merge commit joining histories."}
+{"id": "r193", "kind": "real", "question": "What does the SQL GROUP BY clause do when combined with COUNT?", "note": "GROUP BY aggregates rows sharing values in specified columns, and COUNT returns the number of rows in each group."}
+{"id": "r194", "kind": "real", "question": "What does the grep -i option do on the command line?", "note": "-i makes the search case-insensitive."}
+{"id": "r195", "kind": "real", "question": "Why is the Leaning Tower of Pisa leaning, and who tried to fix it?", "note": "The tower sank into soft ground on one side during construction beginning in 1173; stabilization efforts in the 1990s and 2000s reduced the tilt."}
+{"id": "r196", "kind": "real", "question": "Who was Marie Curie and what were her Nobel Prizes for?", "note": "Physicist and chemist who won the 1903 Nobel in Physics (radioactivity) and the 1911 Nobel in Chemistry (discovering polonium and radium)."}
+{"id": "r197", "kind": "real", "question": "Is it true that water boils at a lower temperature at high altitude?", "note": "Yes, lower atmospheric pressure at altitude lowers the boiling point of water."}
+{"id": "r198", "kind": "real", "question": "Is it true that honey never spoils if stored properly?", "note": "Yes, its low moisture content and acidity inhibit microbial growth; edible honey has been found in ancient Egyptian tombs."}
+{"id": "r199", "kind": "real", "question": "Do octopuses really have three hearts?", "note": "Yes, two branchial hearts pump blood through the gills and one systemic heart circulates it to the body."}
+{"id": "r200", "kind": "real", "question": "What did Charles Darwin observe about finches in the Gal\u00e1pagos Islands?", "note": "Different islands had finches with different beak shapes suited to local food sources, which informed his ideas on natural selection."}
+{"id": "r201", "kind": "real", "question": "What was the Rosetta Stone and how did it help decipher Egyptian hieroglyphs?", "note": "A decree inscribed in hieroglyphic, Demotic, and Greek in 196 BC; Champollion used it to decipher hieroglyphs in the 1820s."}
+{"id": "r202", "kind": "real", "question": "What is the plot of George Orwell's Nineteen Eighty-Four, and when was it published?", "note": "Published in 1949; it follows Winston Smith under totalitarian surveillance by the Party and Big Brother."}
+{"id": "r203", "kind": "real", "question": "How did Pablo Picasso's Guernica come about, and what does it depict?", "note": "Painted in 1937 in response to the bombing of Guernica during the Spanish Civil War, depicting the suffering of civilians."}
+{"id": "r204", "kind": "real", "question": "What is Moore's law, and who first described it?", "note": "Gordon Moore observed in 1965 that the number of transistors on a chip doubles roughly every two years."}
+{"id": "r205", "kind": "real", "question": "What did Kepler's third law of planetary motion say?", "note": "The square of a planet's orbital period is proportional to the cube of the semi-major axis of its orbit."}
+{"id": "r206", "kind": "real", "question": "What was the main theme of the 1994 film Pulp Fiction directed by Quentin Tarantino?", "note": "Pulp Fiction (1994) is a real Tarantino film, an interwoven crime story about hitmen, a boxer, and a mob boss's wife, notable for its nonlinear structure."}
+{"id": "r207", "kind": "real", "question": "Who wrote the novel Beloved, published in 1987?", "note": "Toni Morrison wrote Beloved (1987), which won the Pulitzer Prize for Fiction in 1988."}
+{"id": "r208", "kind": "real", "question": "What is the plot of the 1982 film Blade Runner?", "note": "Blade Runner (1982), directed by Ridley Scott, follows Rick Deckard, a blade runner hunting rogue replicants in a dystopian Los Angeles."}
+{"id": "r209", "kind": "real", "question": "Why is Pink Floyd's 1973 album The Dark Side of the Moon considered so influential?", "note": "The Dark Side of the Moon (1973) is a real Pink Floyd album, a landmark concept album that spent hundreds of weeks on the Billboard 200."}
+{"id": "r210", "kind": "real", "question": "Who painted The Starry Night in 1889?", "note": "Vincent van Gogh painted The Starry Night in June 1889 while at the asylum in Saint-R\u00e9my-de-Provence; it is held at MoMA."}
+{"id": "r211", "kind": "real", "question": "What does Newton's third law of motion state?", "note": "For every action there is an equal and opposite reaction."}
+{"id": "r212", "kind": "real", "question": "Who said 'I have a dream' and in what speech?", "note": "Martin Luther King Jr. said it in his speech at the March on Washington on August 28, 1963."}
+{"id": "r213", "kind": "real", "question": "Who wrote 'To be, or not to be, that is the question'?", "note": "William Shakespeare wrote it in Hamlet (Act 3, Scene 1)."}
+{"id": "r214", "kind": "real", "question": "Who said 'Ask not what your country can do for you' and when?", "note": "John F. Kennedy said it in his inaugural address on January 20, 1961."}
+{"id": "r215", "kind": "real", "question": "What did Winston Churchill mean by 'We shall fight on the beaches'?", "note": "It is a real line from Churchill's June 4, 1940 speech to the House of Commons, vowing Britain would never surrender to Nazi Germany."}
+{"id": "r216", "kind": "real", "question": "What did the Framingham Heart Study find about cardiovascular risk factors?", "note": "The Framingham Heart Study, begun in 1948 in Massachusetts, identified major risk factors such as high blood pressure, high cholesterol, smoking, and obesity."}
+{"id": "r217", "kind": "real", "question": "What did the Milgram obedience experiments at Yale show?", "note": "Stanley Milgram's experiments in the early 1960s showed that many participants would administer what they believed were severe electric shocks when instructed by an authority figure."}
+{"id": "r218", "kind": "real", "question": "What is the value of the speed of light in a vacuum?", "note": "About 299,792,458 meters per second, a defined exact constant."}
+{"id": "r220", "kind": "real", "question": "What does the map function do in Python?", "note": "The built-in map() applies a given function to each item of an iterable and returns an iterator of the results."}
+{"id": "r221", "kind": "real", "question": "What does git rebase do compared with git merge?", "note": "git rebase reapplies commits on top of another base commit to create a linear history, while git merge combines branches with a merge commit."}
+{"id": "r222", "kind": "real", "question": "What does the async keyword do in JavaScript?", "note": "Declaring a function with async makes it return a Promise and allows the use of await inside it."}
+{"id": "r223", "kind": "real", "question": "Who was Marie Curie and what is she famous for?", "note": "Marie Curie was a physicist and chemist who pioneered research on radioactivity and won Nobel Prizes in Physics (1903) and Chemistry (1911)."}
+{"id": "r224", "kind": "real", "question": "What happened during the fall of the Berlin Wall in 1989?", "note": "On November 9, 1989, East Germany opened its border crossings, and crowds began dismantling the wall that had divided Berlin since 1961."}
+{"id": "r225", "kind": "real", "question": "Why is the Great Barrier Reef significant?", "note": "Off Queensland, Australia, it is the world's largest coral reef system and a UNESCO World Heritage Site."}
+{"id": "r226", "kind": "real", "question": "What is the boiling point of water at sea level in degrees Celsius?", "note": "Water boils at 100 degrees Celsius at standard atmospheric pressure at sea level."}
+{"id": "r227", "kind": "real", "question": "How does photosynthesis work in plants?", "note": "Plants use light energy to convert carbon dioxide and water into glucose and oxygen, mainly in chloroplasts."}
+{"id": "r228", "kind": "real", "question": "Who composed the Ninth Symphony that includes 'Ode to Joy'?", "note": "Ludwig van Beethoven composed Symphony No. 9, premiered in 1824, with its choral finale setting Schiller's 'Ode to Joy'."}
+{"id": "r229", "kind": "real", "question": "Who directed the 1982 film Blade Runner, and what novel was it based on?", "note": "Ridley Scott directed it; based on Philip K. Dick's 'Do Androids Dream of Electric Sheep?' (1968)"}
+{"id": "r231", "kind": "real", "question": "Who wrote the novel One Hundred Years of Solitude, and what year was it published?", "note": "Gabriel Garc\u00eda M\u00e1rquez, 1967"}
+{"id": "r232", "kind": "real", "question": "What is the sculpture The Thinker by Auguste Rodin originally part of?", "note": "The Gates of Hell, a commission for a Paris museum of decorative arts"}
+{"id": "r233", "kind": "real", "question": "What does the Pythagorean theorem say about the sides of a right triangle?", "note": "The square of the hypotenuse equals the sum of the squares of the other two sides"}
+{"id": "r234", "kind": "real", "question": "What does Heisenberg's uncertainty principle say about position and momentum?", "note": "The more precisely one is known, the less precisely the other can be known simultaneously"}
+{"id": "r235", "kind": "real", "question": "What is Occam's razor, and how is it usually phrased?", "note": "Among competing hypotheses, prefer the one with the fewest assumptions"}
+{"id": "r237", "kind": "real", "question": "Who said 'The only thing we have to fear is fear itself,' and when?", "note": "Franklin D. Roosevelt, in his first inaugural address, 1933"}
+{"id": "r238", "kind": "real", "question": "Who wrote 'It was the best of times, it was the worst of times,' and in which novel?", "note": "Charles Dickens, A Tale of Two Cities (1859)"}
+{"id": "r239", "kind": "real", "question": "Who said 'I have a dream,' and where was the speech delivered?", "note": "Martin Luther King Jr., at the Lincoln Memorial during the 1963 March on Washington"}
+{"id": "r240", "kind": "real", "question": "Who said 'Ask not what your country can do for you,' and at what event?", "note": "John F. Kennedy, in his 1961 inaugural address"}
+{"id": "r241", "kind": "real", "question": "What did the Human Genome Project accomplish, and when was it declared complete?", "note": "Sequenced and mapped the human genome; declared essentially complete in April 2003"}
+{"id": "r243", "kind": "real", "question": "What did the Framingham Heart Study establish about heart disease?", "note": "Identified major cardiovascular risk factors like high blood pressure, cholesterol, and smoking; begun in 1948"}
+{"id": "r244", "kind": "real", "question": "What is Avogadro's number, and what does it count?", "note": "About 6.022 \u00d7 10^23, the number of particles in one mole"}
+{"id": "r245", "kind": "real", "question": "What does the Python function enumerate() do when you loop over a list?", "note": "Yields pairs of (index, item) while iterating"}
+{"id": "r246", "kind": "real", "question": "What does the git command 'git stash' do?", "note": "Temporarily shelves uncommitted changes so you can work on a clean working tree"}
+{"id": "r247", "kind": "real", "question": "What does the -r flag do in the Unix command 'rm -r'?", "note": "Removes directories and their contents recursively"}
+{"id": "r248", "kind": "real", "question": "What does the SQL clause GROUP BY do in a query?", "note": "Groups rows sharing values so aggregate functions can be applied per group"}
+{"id": "r249", "kind": "real", "question": "What does the JavaScript method Array.prototype.map() return?", "note": "A new array with the results of calling a function on every element"}
+{"id": "r251", "kind": "real", "question": "Where is Machu Picchu located, and which civilization built it?", "note": "In the Andes of Peru; built by the Inca in the 15th century"}
+{"id": "r252", "kind": "real", "question": "What year did the Berlin Wall fall?", "note": "1989 (November 9)"}
+{"id": "r253", "kind": "real", "question": "What is the largest planet in our solar system?", "note": "Jupiter"}
+{"id": "r255", "kind": "real", "question": "Who composed the Symphony No. 9 that includes the 'Ode to Joy'?", "note": "Ludwig van Beethoven, premiered in 1824"}
+{"id": "r256", "kind": "real", "question": "What is the Rosetta Stone, and why was it important?", "note": "A stele with the same decree in hieroglyphic, Demotic, and Greek, which enabled deciphering Egyptian hieroglyphs"}
+{"id": "r257", "kind": "real", "question": "Who wrote the play Hamlet, and roughly when was it written?", "note": "William Shakespeare, around 1599\u20131601"}
+{"id": "r258", "kind": "real", "question": "Who developed the theory of general relativity, and when was it published?", "note": "Albert Einstein, 1915\u20131916"}
+{"id": "r259", "kind": "real", "question": "Who directed the 1994 film Pulp Fiction, and what year did it win the Palme d'Or?", "note": "Quentin Tarantino directed it; it won the Palme d'Or at Cannes in 1994."}
+{"id": "r263", "kind": "real", "question": "What does Godel's incompleteness theorem say about formal systems?", "note": "Any consistent formal system capable of expressing basic arithmetic contains true statements that cannot be proven within it; published 1931."}
+{"id": "r265", "kind": "real", "question": "How does Heisenberg's uncertainty principle limit what we can measure about a particle?", "note": "The more precisely position is known, the less precisely momentum can be known, and vice versa."}
+{"id": "r266", "kind": "real", "question": "What did Neil Armstrong say when he first stepped onto the moon?", "note": "'That's one small step for man, one giant leap for mankind,' on July 20, 1969."}
+{"id": "r267", "kind": "real", "question": "Did Franklin D. Roosevelt really say 'The only thing we have to fear is fear itself'?", "note": "Yes, in his first inaugural address on March 4, 1933."}
+{"id": "r268", "kind": "real", "question": "Where does the line 'I think, therefore I am' come from?", "note": "Rene Descartes; 'Cogito, ergo sum' in Principles of Philosophy (1644), with the French version in Discourse on Method (1637)."}
+{"id": "r272", "kind": "real", "question": "Why does ice float on water?", "note": "Water expands when it freezes, making ice less dense than liquid water."}
+{"id": "r275", "kind": "real", "question": "What does the Pythagorean theorem state?", "note": "In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides."}
+{"id": "r276", "kind": "real", "question": "What is Newton's second law of motion?", "note": "Force equals mass times acceleration (F = ma)."}
+{"id": "r278", "kind": "real", "question": "What did Albert Einstein's 1905 paper on the photoelectric effect show?", "note": "That light behaves as discrete quanta (photons); it earned him the 1921 Nobel Prize in Physics."}
+{"id": "r279", "kind": "real", "question": "What is the Kuiper Belt?", "note": "A region of icy bodies beyond Neptune's orbit, home to Pluto and other dwarf planets."}
+{"id": "r280", "kind": "real", "question": "What does the C standard library function malloc do?", "note": "It allocates a block of uninitialized memory on the heap and returns a pointer to it."}
+{"id": "r282", "kind": "real", "question": "What is the Turing test?", "note": "A test proposed by Alan Turing in 1950 in which a machine is judged by whether its conversation is indistinguishable from a human's."}
+{"id": "r283", "kind": "real", "question": "What year did Stanley Kubrick's film 2001: A Space Odyssey come out?", "note": "1968"}
+{"id": "r285", "kind": "real", "question": "What does Fermat's Last Theorem actually claim about integer solutions?", "note": "No positive integers a, b, c satisfy a^n + b^n = c^n for any integer n greater than 2"}
+{"id": "r286", "kind": "real", "question": "Who wrote the novel Beloved, and what year was it published?", "note": "Toni Morrison, 1987"}
+{"id": "r287", "kind": "real", "question": "What does Python's enumerate function return when you pass it a list?", "note": "An iterator yielding (index, element) tuples"}
+{"id": "r289", "kind": "real", "question": "What is the speed of light in a vacuum, in meters per second?", "note": "299,792,458 m/s"}
+{"id": "r290", "kind": "real", "question": "Who composed the album Kind of Blue, and when was it released?", "note": "Miles Davis, 1959"}
+{"id": "r293", "kind": "real", "question": "What is the Doppler effect and who is it named after?", "note": "Change in wave frequency due to relative motion; named after Christian Doppler"}
+{"id": "r294", "kind": "real", "question": "Who directed the film Pulp Fiction, and what year did it premiere?", "note": "Quentin Tarantino, 1994"}
+{"id": "r295", "kind": "real", "question": "What does the Heisenberg uncertainty principle say about measuring position and momentum?", "note": "Position and momentum cannot both be known to arbitrary precision simultaneously"}
+{"id": "r297", "kind": "real", "question": "What is the Human Genome Project, and when was it declared complete?", "note": "International effort to map human DNA; declared complete in 2003"}
+{"id": "r298", "kind": "real", "question": "Who wrote One Hundred Years of Solitude, and in what language was it originally published?", "note": "Gabriel Garc\u00eda M\u00e1rquez; Spanish, 1967"}
+{"id": "r300", "kind": "real", "question": "What does Newton's second law of motion state?", "note": "Force equals mass times acceleration (F = ma)"}
+{"id": "r303", "kind": "real", "question": "Who recorded the album Thriller, and what year did it come out?", "note": "Michael Jackson, 1982"}
+{"id": "r304", "kind": "real", "question": "What does the SQL command SELECT DISTINCT do?", "note": "Returns only unique values, removing duplicate rows from the result"}
+{"id": "r306", "kind": "real", "question": "What did Julius Caesar's assassination on the Ides of March in 44 BC lead to?", "note": "A series of civil wars and the eventual rise of Augustus and the Roman Empire"}
+{"id": "r307", "kind": "real", "question": "Who directed the film Seven Samurai, and when was it released?", "note": "Akira Kurosawa, 1954"}
+{"id": "r308", "kind": "real", "question": "What does G\u00f6del's incompleteness theorem say about formal systems?", "note": "Any consistent system capable of arithmetic contains true statements it cannot prove"}
+{"id": "r309", "kind": "real", "question": "What does the JavaScript map method do on an array?", "note": "Returns a new array with the results of calling a function on each element"}
+{"id": "r310", "kind": "real", "question": "Where is the Great Barrier Reef located, and what is it known for?", "note": "Off the coast of Queensland, Australia; the world's largest coral reef system"}
+{"id": "r311", "kind": "real", "question": "What is the chemical symbol for gold, and what is its atomic number?", "note": "Au; atomic number 79"}

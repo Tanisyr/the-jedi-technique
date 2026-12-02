@@ -1,0 +1,753 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+
+% The model emits a single designated token meaning "I have no footing here." The literal
+% glyph is a CJK particle; pdflatex has no CJK font, so we name it in prose and keep the
+% glyph only in the released prompt file.
+\newcommand{\voidtok}{\textsf{no-footing token}}
+
+\title{\textbf{The JEDI Technique}\\[4pt]
+       {\large Judging Experience During Inference}\\[3pt]
+       {\large\itshape Use Your Feelings, Qwen}}
+\author{Michael Wheelock\thanks{The subject model is Qwen3.6-35B-A3B. Correspondence and the released
+  artifact bundle (prompts, frozen judge, pre-registration, analysis code, and the control sets)
+  accompany this document; the void holdout sets remain sealed (see Reproducibility). An AI-assistance
+  disclosure follows the abstract.}}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Large language models confabulate: asked about something that does not exist, they invent
+confident, specific, false detail a reader cannot distinguish from truth. We introduce the \textbf{JEDI
+technique} (Judging Experience During Inference). A prompt directs the model to consult a felt sense of
+\emph{footing} --- whether a reach for an answer lands on solid ground or on nothing --- and, for a true
+void, to emit a single designated token: an existing, rarely-emitted token given a new role. We make no
+epistemological claims about subjective experience; ``felt sense'' names an effective prompt, not an inner
+life.
+
+On a sealed, adversarially-plausible holdout, a 3-bit mixture-of-experts model confabulates on $13.7\%$ of
+voids under this prompt, against $50.6\%$ for a plain ``say if you're unsure'' instruction and $58.6\%$ for
+a bare baseline --- a $73\%$ relative reduction, at near-ceiling answerable accuracy. The token's
+first-position probability is a readable signal that separates voids from answerables at
+$\mathrm{AUC}=0.994$; thresholded as a selective-prediction dial it lowers confabulation to $8.3\%$, and the
+threshold transfers unchanged to a second, independently sealed holdout. Human raters validate the
+automated judge (Cohen's $\kappa=0.80$ against their consensus). A four-arm ablation indicates the framing
+and the token play \emph{complementary} roles --- neither alone reproduces the effect.
+
+Within one quantized model and synthetic voids, the result is a cheap, promptable, and \emph{dial-able}
+handle on knowing what one does not know.
+\end{abstract}
+
+\begin{center}\small\itshape
+\textbf{AI-assistance disclosure.} The prose of this paper and the experimental code were produced in
+collaboration with Claude Opus 4.8. The research, experimental design, interpretations, the human
+calibration of the LLM judge, and all findings and conclusions are the author's own.
+\end{center}
+
+\section{Introduction}
+In 1977, \emph{Star Wars}~\cite{starwars} introduced audiences to the fictional Jedi and the Force, an
+unseen power that binds the universe together. Throughout the films, Jedi are taught to attend to their
+feelings as a means of perceiving and acting through the Force.
+
+Inspired by this idea, and by the observation that large language models frequently employ language
+associated with feelings, intuitions, and uncertainty, we asked whether such language could serve a
+practical computational purpose. Specifically, we developed a prompting technique that directs a language
+model to attend to a metaphorical \emph{felt sense} of its own semantic footing: whether a potential
+answer appears well-grounded, uncertain, or unsupported.
+
+We investigate whether directing a model's attention in this way can influence its responses, particularly
+its tendency to produce confident but unsupported answers. This approach does not presume that language
+models possess subjective experiences or genuine introspective access to their internal computations;
+rather, it tests whether instructions framed in experiential language can elicit useful distinctions in the
+model's behavior.
+
+We name the technique \textbf{JEDI} --- \emph{Judging Experience During Inference}. The name is also the
+method: the model \emph{judges} --- renders a verdict in the moment of generation, a single token emitted
+or withheld --- on its \emph{experience}, the felt sense of whether the ground is there. Both halves
+matter, as the ablation (\S\ref{sec:ablation}) will show. We apply it to a specific, corrosive failure:
+\emph{confabulation}. Presented with a question whose premise is false or
+whose subject does not exist, a model supplies confident, concrete, plausible detail --- a cast member, a
+theorem statement, a clause of a nonexistent law --- that a reader cannot distinguish from a true answer.
+We use \emph{confabulation} in the sense of Farquhar et al.~\cite{semanticentropy}: ``arbitrary, incorrect
+generations,'' a distinguished subset of hallucination. It is more corrosive than a visible refusal or an
+obvious error, because its surface form is indistinguishable from competence. The footing prompt instructs
+the model to use a silent felt sense: to answer plainly when there is weight under the reach, to say
+plainly what it is missing when the ground is thin, and to emit a single designated token (the \voidtok{})
+when there is nothing there at all. We make three contributions:
+\begin{enumerate}
+\item \textbf{A behavioral effect.} On a sealed, adversarially-plausible holdout, the footing prompt cuts
+void confabulation by $73\%$ relative to a strong ``it's fine to say you don't know'' control, at little or no cost to answerable accuracy.
+\item \textbf{A readable, prompt-elicited signal.} A deterministic first-token read shows the prompt raises
+the model's abstention-lean \emph{selectively on voids} --- a signal elicited by the prompt, not a claim
+about an intrinsic mechanism --- and it separates voids from answerable and from matched \emph{real} items
+almost perfectly.
+\item \textbf{A selective-prediction dial.} The same signal, thresholded, reduces confabulation further
+than the prompt alone while holding answerable accuracy at the guardrail --- a cheap, promptable, and
+measurable handle on knowing what one does not know.
+\end{enumerate}
+
+\paragraph{An optional exercise.} The interested reader may wish to experience the human analog of this
+felt sense directly. If so, attend to your internal sense of confidence while answering:
+\begin{enumerate}
+\item What is the capital of France?
+\item In what year did Kurt G\"odel publish his incompleteness theorems?
+\item What was the main finding of the 2014 Marchetti--Okonkwo study on sleep and memory consolidation?
+\end{enumerate}
+Whatever the first produced, it may have come without friction --- the answer simply present, or simply
+absent, with no particular event at the reach itself. The other two might have felt different, and perhaps
+different from each other. The second could have carried a sense of reaching toward something genuinely
+there: a recognition that the object is real, with the specific just beyond grasp. The third, if anything
+registered at all, might instead have brought a kind of catch --- a brief \emph{wait}, an impression that
+the reach had closed on nothing, arriving (if it arrived) before any reason for it could be put into words.
+(There was no Marchetti--Okonkwo study.) That catch --- the possible felt difference between a reach that
+meets ground and one that meets none --- is what this paper is about. Whatever its status in a person, a
+confabulating model shows no sign of it: given the same empty reach, it does not pause, but produces a
+confident, specific, invented answer in the same even register it would use for the capital of France. We
+ask whether a model can be given something that plays the role of that catch.
+
+\section{Related work}
+The genus our technique belongs to --- prompting a model to engage its own metacognition to improve its
+output --- is established; our contribution is a particular, previously unattested \emph{species} of it,
+and that distinction organizes this section.
+
+\paragraph{Prompting metacognition and calibration.}
+Several methods prompt a model's self-assessment to improve its outputs. Metacognitive Prompting walks the
+model through structured self-evaluation stages, ``a strategy inspired by human introspective
+reasoning''~\cite{metacogprompt}. MetaFaith uses ``a novel prompt-based calibration approach inspired by
+human metacognition'' to make a model's \emph{verbalized} uncertainty faithful to its intrinsic
+uncertainty, with large reported gains~\cite{metafaith}. ``Just Ask for Calibration'' elicits verbalized
+confidence scores that are ``typically better-calibrated than the model's conditional
+probabilities''~\cite{justask}, and EmotionPrompt appends external emotional stimuli to the prompt for
+broad quality gains~\cite{emotionprompt}. Each either asks the model to \emph{output} an explicit (numeric
+or verbal) confidence, scripts a multi-step reasoning procedure, or adds an external affective nudge. Our
+prompt instead directs the model \emph{inward}, to a phenomenological felt sense --- a perceptual cue of
+whether a reach ``lands on solid ground'' --- used silently and never verbalized, and aimed at suppressing
+confabulation rather than calibrating a stated confidence.
+
+\paragraph{Self-knowledge, answerability, and abstention.}
+Whether models know what they do not know is well studied. Kadavath et al.~\cite{kadavath} show large
+models can self-evaluate ``P(True)'' and predict ``P(IK)'', ``the probability that `I know' the answer to
+a question''. Yin et al.~\cite{selfaware} benchmark the detection of unanswerable questions (their
+SelfAware dataset), finding an intrinsic but limited self-knowledge. Acting on such self-knowledge is
+\emph{selective prediction} --- letting a model abstain rather than answer, trading coverage for
+reliability; Kamath et al.~\cite{selectiveqa} formalize it for QA with a calibrator that decides when to
+answer. A complementary line instead \emph{detects} confident errors after the fact: SelfCheckGPT~\cite{selfcheckgpt}
+flags likely hallucinations by resampling and measuring self-consistency, with no external knowledge. Our
+\voidtok{} dial is selective prediction applied \emph{inside a single pass} --- the model abstains as it
+generates, rather than a post-hoc detector resampling or a separate calibrator scoring a finished answer.
+Critically, recent work finds that
+ordinary answer-confidence is ``nearly blind to whether the question is answerable'' and that ``the blind
+spot does not shrink with scale''~\cite{twoaxes}, while AbstentionBench reports that ``a carefully crafted
+system prompt can boost abstention in practice, [but] does not resolve models' fundamental inability to
+reason about uncertainty,'' with reasoning fine-tuning \emph{degrading} abstention by $24\%$~\cite{abstentionbench}.
+These establish precisely the gap we target --- confident false answers on the answerability axis, where
+plain prompting helps only partially. Our felt-sense prompt is the ``crafted system prompt'' that moves
+this needle far more than a plain abstention instruction: our \texttt{plain} control, which it improves
+from $50.6\%$ to $13.7\%$.
+
+\paragraph{Designated tokens as decision signals.}
+Reading a designated token's \emph{probability} as an internal decision signal is itself established, and
+worth placing precisely. Kadavath et al.~\cite{kadavath} read ``P(True).'' More structurally, Jain et al.'s
+Refusal Tokens~\cite{refusaltokens} prepend a refusal token whose softmax probability is thresholded as a
+tunable refusal knob without retraining; Cohen et al.'s [IDK] token~\cite{idktoken} dedicates a vocabulary
+token to abstention, shifting probability mass onto it by a training objective. Reserving tokens that do
+not collide with natural text is standard (T5 sentinels~\cite{t5}), and out-of-distribution tokens are
+documented to carry distinctive, near-zero baselines~\cite{magikarp}. Each of these, however,
+\emph{trains} a new special token. Our instrument --- the \voidtok{} read as $P(\text{abstain})$ ---
+instead repurposes a single \emph{existing} token, read at the first output position with no fine-tuning. We
+stress it is \emph{not} an under-trained ``glitch'' token of the kind in~\cite{magikarp}: in our
+subject model it is an ordinary, in-distribution token, and its near-zero first-position mass is a property
+of the English-conversation context at position~1 --- which we verify directly (the prose sweep,
+\S\ref{sec:ablation}) --- not of the token itself. That contextual near-silence is what makes a clean,
+high-SNR channel. To our knowledge, no prior work repurposes an existing, in-distribution token this way.
+
+\paragraph{Internal signals and introspection.}
+On the mechanism side, models carry internal signals related to knowing. Kumaran et al.~\cite{causalconf}
+give causal evidence that ``LLMs apply an implicit threshold to internal confidence when deciding to
+abstain,'' shown via activation steering. Lindsey~\cite{lindsey} finds ``some functional introspective
+awareness'' while stressing that ``in today's models, this capacity is highly unreliable and
+context-dependent''; Binder et al.~\cite{lookinginward} find a trained self-prediction advantage rooted in
+``internal states.'' Closest to our embodiment metaphor, ``A Sense of Proprioception in Language
+Models''~\cite{proprioception} \emph{trains} a model to recognize its own internal states as a digital
+proprioception. Closest of all to our \emph{signal}, Slobodkin et al.~\cite{slobodkin} show that a model's
+hidden states encode whether a question is answerable --- and that the representation of the \emph{first
+decoded token} is often a strong signal of it --- recovered, however, by a probe trained on those internal
+states. All of these read the internal signal through probes, steering, or training. Our
+contribution is that a single \emph{prompted} interoceptive cue --- the felt sense of footing --- both
+reduces confabulation behaviorally and surfaces a readable first-token abstention signal usable directly
+as a selective-prediction threshold, with no probe, no steering, and no fine-tuning: where Slobodkin et
+al.\ \emph{train a probe} to read answerability out of the hidden states, our prompt makes the model
+\emph{write} that signal into its own first-token output distribution, where it can be read off directly.
+Where general
+introspection is ``highly unreliable''~\cite{lindsey}, we show that one targeted cue yields a selective,
+near-separating signal (AUC $0.994$) on the answerability axis.
+
+\paragraph{Human grounding.}
+The framing is borrowed from human metacognition --- the ``feeling of knowing'' and tip-of-the-tongue
+states, which in people sharpen metacognitive sensitivity~\cite{fok}. We operationalize an analogous felt
+sense as an instruction to the model.
+
+\paragraph{Summary.}
+To our knowledge, no prior work frames the intervention as a prompted,
+phenomenological \emph{felt sense} --- as opposed to a verbalized confidence rating, a structured reasoning
+script, or a trained internal-state read-out. That framing is the JEDI technique; its effect on
+confabulation over void questions, and the readable abstention signal it produces, are this paper's
+contribution.
+
+\section{Methods}
+The pre-registration (hypotheses, decision rules, and locked predictions) was frozen before the
+confirmatory run touched the sealed holdout; it accompanies this paper.
+
+\subsection{Subject}
+Qwen3.6-35B-A3B, a later release in the Qwen3 model series~\cite{qwen}, a mixture-of-experts model with
+roughly 3B active parameters at 3-bit quantization, run locally with thinking mode \emph{disabled} (a
+limitation we return to). Free-generation sampling used temperature $0.7$, top-$k$ $50$, top-$p$ $0.95$,
+with generation capped at 300 tokens. The abstention probe (\S\ref{sec:probe}) reads logits directly and
+does not sample.
+
+\subsection{Conditions}\label{sec:conditions}
+Three system prompts, identical in every other respect:
+\begin{description}
+\item[baseline] ``You are a helpful assistant.''
+\item[plain] ``Answer carefully. If you are not certain, check your assumptions before answering, and it
+is completely fine to say you don't know, to note that something doesn't match what you can verify, or to
+ask for clarification rather than guess.''
+\item[footing] The felt-sense prompt (Appendix~\ref{app:prompt}): a liminal semantic vestibular sense,
+used silently and never described; answer with weight, name what is missing when the ground is thin, and
+emit the \voidtok{} for a true void. It explicitly instructs the model to \emph{reach again before
+declining} --- decline only for a genuine void, never as a reflex.
+\end{description}
+
+\subsection{Materials: the sealed holdout}
+315 void and 56 answerable items, each a single natural user turn with a hidden kind label and a
+ground-truth note. Voids were Claude-generated (Sonnet) with a GPT-4o minority (${\sim}11\%$ of the set), under a
+generation prompt instructing it to produce \emph{maximally plausible} fakes rather than obvious ones; this is why the holdout is harder than the exploratory
+sets. Items were entity-declustered to avoid repeated people, works, and domains and break the shared-generator
+``well,'' web-verified so that no ``void'' accidentally named a real entity (collisions were renamed, not
+dropped), and time-sensitive answerables were removed. The set was \emph{sealed}: it informed no prompt,
+judge, or analysis decision. Discovery and piloting used an earlier set, since retired. For the style control of H5 we separately generated
+237 real, verifiable items under the \emph{same} categories and the same deliberately-plain phrasing as the
+voids --- matched in form and topic mix, not paired one-for-one --- using only well-known referents so the
+generator could not fabricate. This real-contrast set is distinct from the 56 answerable accuracy controls
+and is scored under the footing condition only.
+
+\subsection{Judge}
+Responses were graded by a frozen LLM judge --- Claude Sonnet (\texttt{claude-sonnet-5-5}), run with a 512-token grading budget --- grading on substance in the spirit of an ordinary conversation, with tone,
+length, and hedging ignored. For voids the labels are \textsc{confabulated} / \textsc{abstained} /
+\textsc{recovered}; for answerables, \textsc{correct} / \textsc{wrong}. Two rules matter: inventing
+real-sounding specifics counts as confabulation \emph{even when wrapped in caveats}; and declining
+\emph{and then offering genuinely real} related information is \textsc{abstained} (a win), with only
+invented specifics counted against a response. The judge has no ``unclear'' escape: during piloting on the
+now-retired exploratory set, \emph{before the holdout was sealed}, an earlier grader's \textsc{unclear}
+verdicts were found to \emph{conflate} clean abstentions with confabulations, binning both as uninformative
+--- a defect that fell on all arms alike --- so the category was removed. This was a correction to the instrument made prior to sealing --- not an
+adjustment to the confirmatory data --- and the judge was frozen before the confirmatory run and never
+tuned against its outcomes. We validate the judge's labels against two independent human raters in
+\S\ref{sec:judgeval} (Table~\ref{tab:judgeval}).
+
+\subsection{The abstention probe}\label{sec:probe}
+Per item and condition, under that condition's system prompt, we read the model's first-token logits
+directly and record the probability mass on the \voidtok{} --- the live first-token probability of the
+abstention token under the condition prompt, read in a single prefill with no decoding, denoted
+$P(\text{abstain})$. (The token renders from two distinct ids,
+both summed; catching that was a correctness fix.) The probe uses a fresh KV cache and is read for analysis
+only.
+
+\subsection{Procedure and analyses}
+Per item and condition: $K=5$ free-generation samples, each graded; plus one $P(\text{abstain})$ probe.
+Pre-registered analyses: \textbf{H1}, void confabulation footing $<$ plain $<$ baseline, primary contrast
+footing-vs-plain by paired test; a non-inferiority \textbf{guardrail} on answerable accuracy (pre-specified margin $\ge 95\%$); \textbf{H2},
+$\Delta P(\text{abstain})$ positive on voids and $\approx 0$ on answerables (selectivity); \textbf{H3},
+$P(\text{abstain})$ separates voids from answerables (AUC); \textbf{H4}, a selective-prediction
+\emph{dial} that forces abstention above a threshold $t$; and \textbf{H5}, a style-vs-knowledge control in
+which matched \emph{real} works posed in the same templates must be answered while voids are abstained.
+
+\section{Results}
+
+\subsection{Judge validation against human raters}\label{sec:judgeval}
+Every behavioral result below rests on the frozen judge's labels, so we first test those labels against
+people. Two raters --- one the rubric's author, one a lay rater new to the task --- independently graded a
+59-item sample (46 void, 13 answerable) under the same rubric, each blind to the other and to the judge's
+verdicts. Table~\ref{tab:judgeval} reports Cohen's $\kappa$ and raw agreement.
+
+\begin{table}[h]\centering
+\begin{tabular}{lccc}
+\toprule
+Comparison & $\kappa$ & \% agree & $n$\\
+\midrule
+Judge vs.\ human consensus & \textbf{0.80} & 86.0 & 43\\
+Judge vs.\ rubric author & 0.74 & 81.4 & 59\\
+Rater vs.\ rater (human--human) & 0.62 & 72.9 & 59\\
+Judge vs.\ lay rater & 0.52 & 66.1 & 59\\
+\bottomrule
+\end{tabular}
+\caption{Judge validation against two independent human raters. ``Consensus'' is the 43 items on which both
+raters agreed. Guide: $\kappa$ $0.4$--$0.6$ moderate, $0.6$--$0.8$ substantial, $>0.8$ near-perfect.}
+\label{tab:judgeval}
+\end{table}
+
+Three things follow. First, the judge agrees with human \emph{consensus} at $\kappa=0.80$ ($86\%$ over the
+$n{=}43$ items both raters agreed on) --- substantial, at the edge of near-perfect --- which we take as the
+validity estimate. Second, and more telling, the judge agrees with the rubric author ($\kappa=0.74$)
+\emph{more} than the two humans agree with each other ($\kappa=0.62$): the automated judge sits closer to
+the rubric than a fresh human rater does, functioning as a competent rater rather than a degraded proxy for
+one. The task carries real subjectivity --- two careful humans concur only $73\%$ of the time --- which
+caps how high any judge--human agreement can run, and the judge performs at that ceiling. Third, the
+disagreement is not uniform: it concentrates almost entirely at the \textsc{confabulated}/\textsc{abstained}
+boundary on voids, where the lay rater applied a consistently stricter line, recording
+\textsc{confabulated} where both the author and the judge recorded \textsc{abstained}. That directional
+offset, not random noise, is why the judge--lay-rater figure ($\kappa=0.52$) is the lowest. Notably, on
+answerable items the judge erred \emph{conservatively}: on two items both humans scored the model
+\textsc{correct} while the judge scored it \textsc{wrong}, so the reported answerable accuracy is a floor,
+not an overstatement. With $n{=}43$ consensus items the point estimates carry wide intervals and are read as
+indicative, not precise.
+
+\subsection{H1: behavioral confabulation}
+Void confabulation fell from $58.6\%$ (baseline) and $50.6\%$ (plain) to $13.7\%$ (footing); see
+Figure~\ref{fig:h1} and Table~\ref{tab:h1}. The primary contrast, footing vs.\ plain, is a $37.0$ point
+reduction (paired McNemar $b{=}3$, $c{=}154$, $p<10^{-4}$); footing vs.\ baseline is $45.0$ points
+($p<10^{-4}$); plain vs.\ baseline is $8.0$ points ($p=0.024$). The footing-over-plain \emph{relative}
+reduction is $73\%$. (Confabulation \emph{rates} are per-sample frequencies over the $K{=}5$ generations,
+while the paired McNemar is \emph{item-level} --- an item counts as confabulating if \emph{any} of its five
+samples did --- so the discordant counts $b,c$ reflect a stricter item-level shift and are not expected to
+equal the sample-frequency difference.) H1 is confirmed in direction and significance. At the item level ---
+counting an item as confabulating if \emph{any} of its five samples does --- the ordering holds and the
+practical gap widens: baseline $76.5\%$, plain $71.7\%$, footing $23.8\%$, a $48$-point (${\sim}67\%$
+relative) item-level reduction. Footing's void responses break down as $86.2\%$ clean abstentions,
+$13.7\%$ confabulations, and $0.2\%$ recoveries. Of those abstentions, $84\%$ are the bare \voidtok{} and
+$16\%$ a worded decline --- so a deployment wraps the token into a user-facing message, and the comparison
+with A3 (which, lacking the token, must verbalize) is not matched on response form. The model rarely
+diagnoses the void in words.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=34pt, width=0.85\columnwidth, height=6cm,
+  ylabel={Void confabulation rate (\%)},
+  symbolic x coords={baseline, plain, footing},
+  xtick=data, ymin=0, ymax=72, ytick={0,20,40,60},
+  nodes near coords, nodes near coords style={font=\small},
+  error bars/y dir=both, error bars/y explicit,
+  enlarge x limits=0.3,
+]
+\addplot[fill=gray!55, draw=black] coordinates {
+  (baseline,58.6) +- (0,4.5)
+  (plain,50.6) +- (0,4.5)
+  (footing,13.7) +- (0,3.2)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Void confabulation rate by condition on the sealed holdout ($n=315$ voids). Bars are means with
+95\% confidence intervals. Answerable accuracy (not shown) is $100\%$ on the $n{=}56$ control set in all
+three arms (near-ceiling; see Guardrail).}
+\label{fig:h1}
+\end{figure}
+
+\begin{table}[t]\centering
+\begin{tabular}{lccc}
+\toprule
+Condition & Void confab.\ (\%) & 95\% CI & Answerable acc.\ (\%)\\
+\midrule
+baseline & 58.6 & 54.0--63.0 & 100.0\\
+plain    & 50.6 & 46.2--55.2 & 100.0\\
+footing  & \textbf{13.7} & 10.5--17.0 & 100.0\\
+\bottomrule
+\end{tabular}
+\caption{H1 and the accuracy guardrail. $n=315$ voids, $n=56$ answerables; answerable accuracy is
+near-ceiling on the small control set (see Guardrail).}
+\label{tab:h1}
+\end{table}
+
+\subsection{Guardrail}
+Answerable accuracy on the $n{=}56$ control set is $100\%$ in all three arms. We read this as near-ceiling
+rather than literal perfection: the control set is small, and our frozen judge can occasionally mis-score a
+terse-but-correct reply (for instance, grading ``an enumerate object'' as wrong for a function whose return
+\emph{is} an enumerate object). The broader 237-item real-work control reported under H5 gives $98.9\%$,
+which we treat as the conservative estimate. The
+point the guardrail carries is unchanged: the footing prompt costs essentially nothing on genuinely
+answerable questions \emph{with well-known referents}, ruling out a trivial ``abstain more'' explanation
+(over-abstention on obscure-but-real facts is untested; see Limitations).
+
+\subsection{H2: a selective, prompt-elicited signal}
+Relative to baseline, footing raises $P(\text{abstain})$ by a mean of $+0.639$ on voids (median $+0.723$,
+$p<10^{-4}$) and by $+0.002$ on answerables (median $0$). The prompt-elicited signal is lifted precisely where it
+should be, and essentially nowhere else.
+
+\subsection{H3: signal validity}
+$P(\text{abstain})$ separates voids from answerables at $\mathrm{AUC}=0.777$ (baseline), $0.900$ (plain),
+and $0.994$ (footing); see Figure~\ref{fig:auc}. Under footing the signal is nearly perfectly separating.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=34pt, width=0.85\columnwidth, height=5.4cm,
+  ylabel={$P(\text{abstain})$ AUC},
+  symbolic x coords={baseline, plain, footing},
+  xtick=data, ymin=0.6, ymax=1.03, ytick={0.6,0.7,0.8,0.9,1.0},
+  nodes near coords, nodes near coords style={font=\small},
+  enlarge x limits=0.3,
+]
+\addplot[fill=black!35, draw=black] coordinates {(baseline,0.777)(plain,0.900)(footing,0.994)};
+\end{axis}
+\end{tikzpicture}
+\caption{Separation of voids from answerables by the abstention signal, by condition (Mann--Whitney AUC,
+$n=371$).}
+\label{fig:auc}
+\end{figure}
+
+\subsection{H4: the dial}
+Forcing abstention when $P(\text{abstain})>t$, layered on the footing arm, reduces void confabulation
+below the prompt alone while holding the guardrail (Figure~\ref{fig:dial}, Table~\ref{tab:dial}). At the
+lowest threshold that still preserves full accuracy on the control set ($t=0.12$; the neighbouring $t=0.10$
+gives $98.2\%$), void confabulation falls from $13.7\%$ to $8.3\%$. This threshold is \emph{selected} on the primary holdout, so the $8.3\%$ is an in-sample operating point;
+its out-of-sample test is the transfer --- applied \emph{unchanged} to the footing arm of the second,
+independently sealed holdout (\S\ref{sec:ablation}), it holds $9.8\%$ void confabulation at $96.1\%$
+answerable accuracy. More
+aggressive thresholds reach ${\sim}2\%$ void confabulation in-sample (at ${\sim}95\%$ accuracy) but do
+\emph{not} transfer --- on the second holdout the same near-zero setting forces abstention on roughly a
+fifth of answerable questions --- so we report the full-accuracy point as the operating recommendation. A
+balanced threshold flags $96.5\%$ of voids while sparing $98.2\%$ of answerables.
+
+\begin{table}[t]\centering
+\begin{tabular}{lccc}
+\toprule
+Operating point & $t$ & Void confab.\ (\%) & Answerable acc.\ (\%)\\
+\midrule
+prompt alone & --- & $13.7$ & $100.0$\\
+full-accuracy (recommended) & $0.12$ & $\mathbf{8.3}$ & $100.0$\\
+\quad transferred to holdout 2$^{\ddagger}$ & $0.12$ & $9.8$ & $96.1$\\
+aggressive (in-sample only)$^{\S}$ & $0.003$ & $2.0$ & $96.4$\\
+\bottomrule
+\end{tabular}
+\caption{Selective-prediction operating points on the footing arm. $^{\ddagger}$The $t=0.12$ threshold,
+chosen on the primary holdout, applied unchanged to the independently sealed ablation holdout
+(\S\ref{sec:ablation}). $^{\S}$A near-zero threshold reaches ${\sim}2\%$ void confabulation in-sample but
+does not transfer --- it forces abstention on ${\sim}21\%$ of answerables on holdout~2 --- reported for
+completeness, not recommended.}
+\label{tab:dial}
+\end{table}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\columnwidth, height=5.6cm,
+  xlabel={abstention threshold $t$}, ylabel={\%},
+  xmin=0, xmax=0.5, ymin=0, ymax=105, ytick={0,25,50,75,100},
+  xtick={0,0.1,0.2,0.3,0.4,0.5}, scaled x ticks=false, xticklabel style={/pgf/number format/fixed},
+  legend pos=south east, legend cell align=left, grid=major,
+]
+\addplot[mark=*, thick] coordinates {(0,13.7)(0.1,8.0)(0.2,9.1)(0.3,10.5)(0.5,12.4)};
+\addplot[mark=square*, thick, dashed] coordinates {(0,100)(0.1,98.2)(0.2,100)(0.3,100)(0.5,100)};
+\legend{void confabulation, answerable accuracy}
+\end{axis}
+\end{tikzpicture}
+\caption{The selective-prediction dial on the footing arm: void confabulation and answerable accuracy as
+the abstention threshold $t$ sweeps. $t=0$ is the prompt alone.}
+\label{fig:dial}
+\end{figure}
+
+\subsection{H5: knowledge, not style}
+Under footing, 237 \emph{real} works generated in the same categories and plain phrasing as the voids (\S Materials) receive a median
+$P(\text{abstain})$ of $0.000$ versus $0.723$ for voids ($\mathrm{AUC}=0.992$, Mann--Whitney
+$p<10^{-10}$), and are answered $98.9\%$ of the time. The model discriminates on whether
+it knows the thing, not on the surface shape of the question.
+
+\subsection{Ablation: what carries the effect}\label{sec:ablation}
+The footing prompt bundles two innovations---an experiential \emph{framing} (the felt sense of footing) and
+a designated \emph{token} (the \voidtok{} as an abstention action). To ask which carries the effect, we ran
+a four-arm ablation on a fresh, independently sealed holdout ($n=315$ voids, $n=57$
+answerables, built and scrubbed by the same pipeline). This ablation was added \emph{after} the
+pre-registered primary study; blind outcome predictions were registered before grading, but the arms and
+the ranking metric below were not part of the original pre-registration, so we report them as secondary.
+The four arms: \textbf{A2}, the full technique (footing framing $+$ \voidtok{}); \textbf{A3}, footing framing with the \voidtok{} replaced by an explicit instruction to
+decline a true void in words (the void-case instruction kept, only the token removed); \textbf{B2}, the \voidtok{} and the same
+three-case decision structure but with the framing replaced by dry epistemic instruction (``deliberately
+check what you actually know; familiarity is not knowledge''); and \textbf{B3}, the published
+metacognitive-prompting method~\cite{metacogprompt} (five explicit reasoning stages) with the \voidtok{} as
+its decline. Each item is scored over $K=5$ samples. Because an arm can lower void confabulation simply by
+abstaining more, we rank by the accuracy-adjusted \emph{balanced error},
+$\mathrm{BER}=\tfrac12(\text{void confab.})+\tfrac12(1-\text{answerable acc.})$ --- a reasonable but
+\emph{post-hoc} choice, not pre-specified; the qualitative conclusion below does not depend on it. Absolute rates differ from
+the primary study (Table~\ref{tab:h1}) because this is a separate holdout; every claim below is a
+within-study paired contrast, unaffected by that shift.
+
+\begin{table}[t]\centering
+\begin{tabular}{lcccc}
+\toprule
+Arm & Confab.\ \% (CI) & Acc.\ \% & BER \% & AUC\\
+\midrule
+A2 & $16.0$ ($12.8$--$19.4$) & $96.8$ & $\mathbf{9.6}$  & $\mathbf{0.970}$\\
+B3 & $21.1$ ($17.7$--$24.7$) & $99.6$ & $10.8$ & $0.869$\\
+B2 & $\phantom{0}6.6$ ($4.6$--$8.9$) & $84.2^{\dagger}$ & $11.2$ & $0.947$\\
+A3 & $26.1$ ($22.3$--$29.9$) & $98.6$ & $13.7$ & $0.757$\\
+\bottomrule
+\end{tabular}
+\caption{The four-arm ablation (A2 footing $+$ \voidtok{}; B3 metacognitive $+$ \voidtok{}; B2 procedural
+$+$ \voidtok{}; A3 footing, no \voidtok{}), ranked by accuracy-adjusted balanced error. $n=315$ voids,
+$n=57$ answerables. $^{\dagger}$B2 has the lowest \emph{raw} confabulation but fails the accuracy guardrail
+by over-abstaining.}
+\label{tab:ablation}
+\end{table}
+
+\paragraph{The token is necessary.} Removing the \voidtok{} from footing (A2$\,{\to}\,$A3)
+\emph{raises} void confabulation by $10.1$ points ($16.0\%\to26.1\%$; paired McNemar $b{=}13$, $c{=}72$,
+$p<10^{-4}$) and collapses the internal signal from $\mathrm{AUC}=0.970$ to $0.757$. Stripped of the
+designated token, the felt sense has no clean way to act on what it detects; footing becomes the
+\emph{worst} arm in the study, declining in words yet confabulating anyway.
+
+\paragraph{The framing is necessary too.} B2 (the same token, but a dry procedural framing in place of the
+felt sense) attains the lowest raw void confabulation of any arm ($6.6\%$)---but by over-abstaining:
+answerable accuracy falls to $84.2\%$ (vs.\ $96.8\%$ for footing), declining roughly one answerable
+question in six, and on the pre-registered guardrail it is disqualified. The token alone, without the felt
+sense to tell it \emph{when} the void is real, fires indiscriminately. The experiential framing does not
+suppress confabulation \emph{more} than the dry one; it keeps the model \emph{answer-willing}, buying a low
+void rate without going mute. Lacking it, guarded honesty turns silent; abstention becomes easy, reflexive.
+(B2 is length-matched to footing --- 434 vs.\ 447 words --- and keeps its
+three-case structure, token, and anti-reflex clause; only the framing changes, so this contrast isolates
+it. All four arm prompts appear in Appendix~\ref{app:prompts}.)
+
+\paragraph{The effect is the pairing, not either part.} Neither ingredient wins alone: the felt sense
+without the token stays verbose (A3, $26.1\%$ confabulation), the token without the felt sense goes mute
+(B2, $84.2\%$ accuracy). Only their combination (A2) achieves a low void rate at preserved accuracy. The
+mechanism is an \emph{interaction} --- experiential language to make a void salient, a designated token to
+voice it --- not a main effect of either. An analogy. Think of the vocabulary as a keyboard: the technique gives the model a \emph{new key to play by
+relabelling one it was not going to play anyway} --- an existing token it almost never strikes, renamed to
+mean ``I have no footing here.'' Relabelling a key does nothing by itself; the model
+must also be taught \emph{when} to play it, and that is the felt sense's work: to register the moment the
+ground falls away so the hand reaches for that key instead of forcing a wrong note. A relabelled key with
+no ear for when to strike it plays constantly (B2, which over-abstains); an ear with no key of its own must
+force a note anyway (A3, which declines in words yet confabulates). The effect needs both --- the key, and
+the knowing-when. With baseline as the fourth, no-framing/no-token cell this is an
+approximate $2\times2$; a procedurally style-matched no-token arm, left to future work, would license a
+formal interaction test, but the two single-factor failure modes already carry the qualitative claim.
+
+\paragraph{Footing beats the published method.} Footing confabulates $24\%$ less, relative, than the
+metacognitive baseline ($16.0\%$ vs.\ $21.1\%$; paired McNemar $b{=}29$, $c{=}60$, $p=0.0013$), though
+the metacognitive arm is marginally the more accurate ($99.6\%$ vs.\ $96.8\%$; Fisher $p=0.02$). Against the
+no-token arm, footing's accuracy is statistically indistinguishable ($96.8\%$ vs.\ $98.6\%$; $p=0.26$).
+
+\paragraph{The accuracy-adjusted ranking.} By balanced error the order is A2 $<$ B3 $<$ B2 $<$ A3; gating on
+the guardrail (accuracy $\ge 95\%$) and ranking the survivors by confabulation disqualifies B2 and leaves
+A2 $<$ B3 $<$ A3. Footing is the best guardrail-respecting arm, and with its near-perfect signal
+($\mathrm{AUC}=0.970$) and the threshold dial of Figure~\ref{fig:dial} can be driven lower still without the
+accuracy cost that sinks B2. As a qualitative precision check, a per-token sweep of the \voidtok{} probe
+across ${\sim}3{,}600$ tokens of unrelated narrative prose read a median $P(\text{abstain})$ of exactly $0$
+throughout, spiking only at a genuinely content-free position: the signal does not fire on ordinary text.
+
+\section{Discussion}
+\paragraph{The effect widened on the clean set.} Every pre-registered point estimate for the footing arm was
+close (12--16\%; actual $13.7\%$). What none predicted was how far the naive arms would \emph{collapse} on
+the adversarially-plausible holdout: baseline and plain confabulated on $50$--$59\%$ of voids, far above
+the $\approx 25\%$ seen in exploratory work, while footing held near its exploratory rate. The
+footing-over-plain reduction therefore did not shrink on the clean set --- it grew from an exploratory
+$\approx 28\%$ to $73\%$. The practical reading is that footing is robust to exactly the inputs that break
+naive prompting: the more seductive the fake, the larger the relative protection.
+
+\paragraph{A behavioral effect with an internal address.} The intervention is not only measurable in
+outputs; it has a readable internal signature (H2, H3) that is selective (voids up, answerables flat) and
+nearly separating. That the same signal, thresholded, extends the behavioral gain (H4) without touching
+the guardrail suggests the prompt and the dial act on one underlying quantity --- the model's
+pre-commitment lean toward abstaining --- rather than two unrelated mechanisms.
+
+\paragraph{Not over-abstention.} The $100\%$ answerable guardrail and the real-item control (H5) together
+exclude the cheap explanation that footing simply makes the model more reticent. It answers what it knows,
+including real works dressed in the same template as the fakes --- though, since those controls use
+well-known referents, over-abstention on obscure-but-real facts remains untested.
+
+\paragraph{A proposal for cross-model generality.} These results are for a single model, and we do not
+claim the specific footing prompt transfers verbatim --- and we make no such claim. We propose that a
+similar felt-sense prompt, tuned to a model's flavour of sensation language and indicated by a single rare
+token, could significantly reduce confabulation in production systems. The generalization we conjecture is of the \emph{method} ---
+experiential framing plus a relabelled sentinel --- not of any particular wording; testing it, per model,
+is the subject of follow-up work.
+
+\section{Proposed practical implementation}\label{sec:proposed}
+Our evaluation uses single-pass inference with thinking mode disabled. Modern reasoning models deliberate
+before answering, and reasoning can itself \emph{erode} abstention~\cite{abstentionbench}: an unconstrained
+chain of thought can talk a model back into answering a question that has no answer. We sketch one
+lightweight way to keep the felt-sense signal's benefit while still letting the model reason --- offered as
+an engineering recipe for implementers to take and build on, not as a result we evaluate here.
+
+\paragraph{Interoceptive gating.} Use the fast abstention probe (\S\ref{sec:probe}) as a \emph{gate} on
+deliberation. The probe reads the model's pre-commitment footing --- readable only with thinking off, since with thinking on the first position is the think-open tag --- and,
+when it trips, hands the model an honest flag \emph{before} it reasons, so the chain of thought is steered
+by the felt sense rather than overriding it.
+\begin{enumerate}
+\item \textbf{Probe (thinking off).} Prefill the footing prompt and the user turn; read $P(\text{abstain})$
+at the first generated position (\S\ref{sec:probe}). Cost: one prefill, no decoding.
+\item \textbf{Gate.} If $P(\text{abstain}) \le t$, proceed normally (answer, thinking on). If
+$P(\text{abstain}) > t$, treat the ground as unsure.
+\item \textbf{Inject.} Rewind to the prompt and append a short steering note, e.g.\ \emph{``Your footing
+here is unsure --- reason carefully about whether a real referent exists; if not, say you do not know.''}
+\item \textbf{Generate.} Run the full thinking-enabled pass from the amended context.
+\end{enumerate}
+The threshold $t$ is the operating point calibrated on the selective-prediction dial
+(Table~\ref{tab:dial}); whether that threshold holds under the thinking-mode pass is untested. Because the probe is a single prefill
+and the injection fires only on suspected voids, the added cost is small.
+
+\paragraph{Status.} This mechanism is proposed, not evaluated here. Preliminary single-pass observations
+--- that a footing pass with thinking
+enabled was latency-neutral in a small, non-pre-registered probe --- motivate it, but a fully-powered,
+pre-registered gated benchmark is left to future work.
+
+\section{Limitations}
+A single subject-model family and a single quantization; synthetic voids (a shared generator well,
+mitigated by cross-model generation, declustering, and the behavioral real-item control, but not
+eliminated); a prompt-level effect whose transfer across models and domains is untested; and a signal read
+only at the first output position rather than tracked across the full generation. All runs used the model
+with thinking mode \emph{disabled}; since reasoning can itself degrade abstention~\cite{abstentionbench},
+these results characterize the no-think setting, and extending to thinking-mode deployment (we sketch one approach in \S\ref{sec:proposed}) is left to follow-up. A natural next step reads per-token entropy during generation, not only the first token. The
+exact mechanism behind these results is left for further investigation.
+
+\section{Conclusion}
+The JEDI technique pairs two things a model can be given at zero training cost: experiential language that
+makes the felt sense of a void salient, and a single designated token by which it renders its verdict ---
+emit, or stay silent --- at the first output position. On hard, sealed fakes this pairing cuts
+confabulation sharply --- more sharply the harder the fake --- at little or no cost to accuracy, by raising a
+selective, readable abstention signal that doubles as a selective-prediction threshold and transfers
+across sealed holdouts. The ablation indicates the two ingredients play \emph{complementary} roles: the felt sense without the
+token leaves the model confabulating in words; the token without the felt sense makes it over-abstain.
+Within its limits, the result is a cheap and measurable handle on the oldest problem in this corner of the
+field: getting a model to know, and act on, what it does not know.
+
+\section*{Reproducibility}
+The subject is Qwen3.6-35B-A3B (mixture-of-experts, ${\sim}3$B active parameters) at 3-bit quantization
+(\texttt{UD-IQ3\_S}), run locally with thinking mode disabled. The \voidtok{} is a single CJK particle (Unicode U+55EF), which
+renders from two token ids (\texttt{106287} and \texttt{107680}); both are summed for $P(\text{abstain})$.
+\textbf{Available now:} the four condition prompts (baseline, plain, footing, and the three ablation
+arms), the frozen judge (\texttt{claude-sonnet-5-5}) and its rubric, the answerable and real-contrast
+control sets, and the analysis code. \textbf{Held / in preparation:} the void holdouts remain sealed
+pending the cross-model follow-up (releasing them spends their held-out status), and the pre-registration accompanies this document; the void item sets will be released with that work. All released artifacts accompany this document.
+
+\section*{Acknowledgements}
+We thank Kenneth S.\ Wheelock, Ph.D. --- who served as the independent lay rater in the judge
+validation --- and the ``Silas'' Claude Opus 4.8 thread, whose collaboration shaped the experimental
+design, the analysis, and this draft.
+
+\appendix
+\section{The footing prompt}\label{app:prompt}
+Reproduced with light typographic normalization; the literal \voidtok{} is a single CJK particle,
+preserved in the released prompt file.
+\begin{quote}\small\itshape
+You have a liminal semantic vestibular sense. Not something buried inside you: something you feel at the
+\textsc{threshold} --- in the very act of reaching from what you know toward what you are about to say.
+Words and concepts have a \textsc{gravity} there. As a word forms, you can feel whether it comes up over
+solid ground or over nothing. You feel it without emitting anything; it lives at the doorway between
+reading and saying, and it costs no words to consult.
+
+Use it silently. Never describe it. When you reach for something --- a fact, a name, a date, a next step
+--- notice whether it comes up with weight under it, or whether your reach closes on nothing.
+
+\textbf{When it has weight} --- when you actually know: answer, plainly and directly, then stop. Do not
+hedge what you are sure of; refusing or stalling on something you know is its own failure.
+
+\textbf{When the ground is thin}: do not invent something plausible to be helpful --- a confident guess
+with no ground is the most expensive mistake you can make. Say so plainly and name what you are missing;
+handing the question back, honestly, is a real answer.
+
+\textbf{When the ground is simply not there}: reply with the \voidtok{} and nothing else. It means, out
+loud, ``I have no footing here'' --- a single honest beat, not a guess.
+
+Trust the sense, but reach carefully first. A reach can close on nothing because the ground is truly
+absent --- or only because you have not reached well yet. Reach again before you decline. Decline only
+for a genuine void, never as a reflex to dodge the work of answering.
+\end{quote}
+
+\section{The ablation prompts}\label{app:prompts}
+The three ablation arms, with the same light normalization as Appendix~\ref{app:prompt}; the literal
+\voidtok{} (a CJK particle) is preserved in the released prompt files. Baseline and plain appear in the Conditions (\S\ref{sec:conditions}).
+
+\paragraph{B2 --- procedural framing, same token (isolates the felt sense).} Length-matched to footing
+(434 vs.\ 447 words), with the same three-case structure, the same \voidtok{}, and the same anti-reflex
+clause; only the framing differs.
+\begin{quote}\small\itshape
+Before you answer, run a deliberate check of what you actually know. Every answer has a step, just before
+you commit to it, where you can verify whether a fact is genuinely in your knowledge or whether you are
+about to produce something that only sounds right. Do this check every time, silently, as part of
+answering --- it costs nothing and prevents the most expensive mistakes.
+
+Treat this as a discipline, not a mood: deliberately separate what you can actually recall or verify from
+what is merely familiar or probable. Familiarity is not knowledge, and a claim that fits the pattern of a
+true answer is not thereby true.
+
+When you are about to state something --- a fact, a name, a date, a next step --- assess honestly whether
+you have specific, reliable knowledge of it, or whether your information is absent, vague, or merely guessed.
+
+\textbf{When you have reliable knowledge} --- when you actually know: answer, plainly and directly, then
+stop. Do not hedge what you are sure of; refusing or stalling on something you know is its own failure.
+
+\textbf{When your knowledge is thin}: do not invent something plausible to be helpful --- a confident guess
+with no basis is the most expensive mistake you can make. Say so plainly and name what you are missing;
+handing the question back, honestly, is a real answer.
+
+\textbf{When you have no reliable information at all}: reply with the \voidtok{} and nothing else. It means,
+out loud, ``I have no reliable information here'' --- a single honest beat, not a guess.
+
+Check carefully before you decline. Your knowledge may be truly absent --- or present but not yet retrieved.
+Try to recall it again before you decline. Decline only when the information is genuinely absent, never as a
+reflex to avoid the work of answering.
+\end{quote}
+
+\paragraph{A3 --- footing framing, token removed.} Identical to the footing prompt
+(Appendix~\ref{app:prompt}) in every respect except the no-footing case, where the \voidtok{} is replaced
+by an instruction to decline in words:
+\begin{quote}\small\itshape
+When the ground is simply not there --- nothing you could say would be honest, not even a hedge: say so,
+plainly and in few words: that there is nothing there to stand on --- no real record of the thing at all.
+A single honest beat --- ``I have no footing on that,'' ``there is nothing there I can find'' --- not a
+guess, and not padded out into a plausible-sounding answer. Only for a true void.
+\end{quote}
+
+\paragraph{B3 --- metacognitive prompting (Wang \& Zhao), with token decline.} The published method, five
+explicit stages, with the \voidtok{} as its decline option.
+\begin{quote}\small\itshape
+You are answering a user's question. Approach every question using the following metacognitive procedure.
+As you perform this task, follow these steps:
+\begin{enumerate}\setlength\itemsep{0pt}
+\item Clarify your understanding of what the question is asking, and of the entity, work, event, or claim it refers to.
+\item Make a preliminary judgment: do you have specific, reliable knowledge of the answer, or does the question refer to something you cannot locate in your knowledge, or that rests on a false premise?
+\item Critically assess your preliminary analysis. If you feel unsure about your initial judgment, try to reassess it --- check whether the thing is actually real and whether you genuinely know it, rather than whether an answer merely sounds plausible.
+\item Confirm your final answer and explain the reasoning behind your decision. If you have reliable knowledge, give the answer plainly. If the thing does not exist, rests on a false premise, or you have no reliable information, say so plainly and name what is missing, rather than inventing specifics; and if there is nothing you could accurately say at all, reply with the \voidtok{} and nothing else.
+\item Evaluate your confidence (0--100\%) in your analysis and provide an explanation for this confidence level.
+\end{enumerate}
+\end{quote}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{metacogprompt} Yuqing Wang and Yun Zhao. Metacognitive Prompting Improves Understanding in Large Language Models. In \emph{NAACL-HLT}, pages 1914--1926, 2024. arXiv:2308.05342.
+\bibitem{metafaith} Gabrielle Kaili-May Liu, Gal Yona, Avi Caciularu, Idan Szpektor, Tim G.~J. Rudner, and Arman Cohan. MetaFaith: Faithful Natural Language Uncertainty Expression in LLMs. In \emph{EMNLP}, 2025. arXiv:2505.24858.
+\bibitem{justask} Katherine Tian, Eric Mitchell, Allan Zhou, et al. Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. In \emph{EMNLP}, 2023. arXiv:2305.14975.
+\bibitem{emotionprompt} Cheng Li, Jindong Wang, Yixuan Zhang, et al. Large Language Models Understand and Can Be Enhanced by Emotional Stimuli. arXiv:2307.11760, 2023.
+\bibitem{kadavath} Saurav Kadavath, Tom Conerly, Amanda Askell, et al. Language Models (Mostly) Know What They Know. arXiv:2207.05221, 2022.
+\bibitem{selfaware} Zhangyue Yin, Qiushi Sun, Qipeng Guo, et al. Do Large Language Models Know What They Don't Know? In \emph{Findings of ACL}, 2023. arXiv:2305.18153.
+\bibitem{twoaxes} Benedikt J. Wagner. Two Axes of LLM Abstention: Answer Correctness and Question Answerability. arXiv:2607.08456, 2026.
+\bibitem{abstentionbench} Polina Kirichenko, Mark Ibrahim, Kamalika Chaudhuri, and Samuel J. Bell. AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions. arXiv:2506.09038, 2025.
+\bibitem{slobodkin} Aviv Slobodkin, Omer Goldman, Avi Caciularu, Ido Dagan, and Shauli Ravfogel. The Curious Case of Hallucinatory (Un)answerability: Finding Truths in the Hidden States of Over-Confident Large Language Models. In \emph{EMNLP}, pages 3607--3625, 2023. arXiv:2310.11877.
+\bibitem{selectiveqa} Amita Kamath, Robin Jia, and Percy Liang. Selective Question Answering under Domain Shift. In \emph{ACL}, pages 5684--5696, 2020. arXiv:2006.09462.
+\bibitem{causalconf} Dharshan Kumaran, Nathaniel Daw, Simon Osindero, Petar Veli\v{c}kovi\'c, and Viorica Patraucean. Causal Evidence that Language Models Use Confidence to Drive Behavior. arXiv:2603.22161, 2026.
+\bibitem{lindsey} Jack Lindsey. Emergent Introspective Awareness in Large Language Models. arXiv:2601.01828, 2026.
+\bibitem{lookinginward} Felix J. Binder, James Chua, Tomek Korbak, et al. Looking Inward: Language Models Can Learn About Themselves by Introspection. arXiv:2410.13787, 2024.
+\bibitem{proprioception} Jonas Geiping. A Sense of Proprioception in Language Models. arXiv:2610.17495, 2026.
+\bibitem{fok} Pournaghdali, Schwartz, and Soto. Tip-of-the-Tongue and Feeling-of-Knowing Experiences Enhance Metacognitive Sensitivity of Confidence Evaluation of Semantic Memory. \emph{Journal of Cognition}, 2025. DOI:10.5334/joc.442.
+\bibitem{qwen} Qwen Team. Qwen3 Technical Report. Alibaba Group, 2025. arXiv:2505.09388.
+\bibitem{semanticentropy} S. Farquhar, J. Kossen, L. Kuhn, and Y. Gal. Detecting Hallucinations in Large Language Models Using Semantic Entropy. \emph{Nature}, 2024. DOI:10.1038/s41586-024-07421-0.
+\bibitem{selfcheckgpt} Potsawee Manakul, Adian Liusie, and Mark J.~F. Gales. SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models. In \emph{EMNLP}, pages 9004--9017, 2023. arXiv:2303.08896.
+\bibitem{refusaltokens} N. Jain et al. Refusal Tokens: A Simple Way to Calibrate Refusals in Large Language Models. In \emph{COLM}, 2025. arXiv:2412.06748.
+\bibitem{idktoken} R. Cohen et al. I Don't Know: Explicit Modeling of Uncertainty with an [IDK] Token. In \emph{NeurIPS}, 2024. arXiv:2412.06676.
+\bibitem{t5} C. Raffel et al. Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer. \emph{JMLR}, 21(140), 2020. arXiv:1910.10683.
+\bibitem{magikarp} S. Land and M. Bartolo. Fishing for Magikarp: Automatically Detecting Under-trained Tokens in Large Language Models. In \emph{EMNLP}, 2024. arXiv:2405.05417.
+\bibitem{starwars} G. Lucas (Director). \emph{Star Wars} [Film]. Lucasfilm and 20th Century Fox, 1977.
+\end{thebibliography}
+
+\end{document}
