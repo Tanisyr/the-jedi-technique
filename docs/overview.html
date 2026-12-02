@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The JEDI Technique</title>
+<meta name="description" content="Judging Experience During Inference — a promptable, dial-able handle on LLM confabulation.">
+<style>
+  :root{
+    --bg:#faf9f7; --panel:#ffffff; --ink:#1a1a1a; --muted:#5c5c5c; --line:#e4e1db;
+    --accent:#3a6ea5; --accent-soft:#eaf1f8; --good:#2f7d5b;
+    --maxw:860px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14151a; --panel:#1c1e26; --ink:#eceef2; --muted:#9aa0ad; --line:#2c2f3a;
+      --accent:#7fb0e0; --accent-soft:#1f2a38; --good:#5fc18f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14151a; --panel:#1c1e26; --ink:#eceef2; --muted:#9aa0ad; --line:#2c2f3a;
+    --accent:#7fb0e0; --accent-soft:#1f2a38; --good:#5fc18f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+  header{padding:60px 16px 36px;text-align:center}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{font-size:clamp(16px,3vw,20px);color:var(--accent);font-style:italic;margin:0 0 4px}
+  .tag{color:var(--muted);font-style:italic;font-size:15px;margin:0 0 18px}
+  .byline{color:var(--muted);font-size:15px}
+  .disclosure{max-width:640px;margin:22px auto 0;padding:12px 16px;border:1px solid var(--line);
+    border-radius:10px;background:var(--panel);color:var(--muted);font-size:13.5px;font-style:italic;line-height:1.5}
+  h2{font-size:22px;letter-spacing:-.01em;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  p{margin:0 0 16px}
+  .lead{font-size:19px}
+  .tok{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--accent-soft);
+    padding:1px 6px;border-radius:5px;font-size:.88em}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 4px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .stat .n{font-size:30px;font-weight:700;color:var(--good);line-height:1}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:6px}
+  figure{margin:22px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  figure img{width:100%;height:auto;display:block;border-radius:6px}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;text-align:center}
+  .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0 0}
+  .btn{display:inline-block;padding:11px 20px;border-radius:9px;text-decoration:none;font-weight:600;font-size:15px;
+    background:var(--accent);color:#fff;border:1px solid transparent}
+  .btn.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+  a{color:var(--accent)}
+  footer{margin:56px 0 40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>The JEDI Technique</h1>
+  <p class="sub">Judging Experience During Inference</p>
+  <p class="tag">Use Your Feelings, Qwen</p>
+  <p class="byline">Michael Wheelock · 2026</p>
+  <div class="links" style="margin-top:20px">
+    <a class="btn" href="https://github.com/tanisyr/the-jedi-technique">Code &amp; data on GitHub</a>
+    <a class="btn ghost" href="paper.pdf">Read the paper (PDF)</a>
+  </div>
+  <p class="disclosure"><strong>AI-assistance disclosure.</strong> The prose of the paper and the
+  experimental code were produced in collaboration with Claude Opus 4.8. The research, experimental
+  design, interpretations, the human calibration of the LLM judge, and all findings and conclusions are
+  the author's own.</p>
+</header>
+
+<main class="wrap">
+  <p class="lead">Language models <strong>confabulate</strong>: asked about something that does not exist,
+  they invent confident, specific, false detail a reader cannot tell from the truth.</p>
+
+  <p>The JEDI technique is a prompt. It directs a model to consult a felt sense of <em>footing</em> —
+  whether a reach for an answer lands on solid ground or on nothing — and, for a true void, to emit one
+  designated token (<span class="tok">U+55EF</span>, an existing token given a new role). No fine-tuning,
+  no probe, no steering. <span style="color:var(--muted)">We make no claim about subjective experience;
+  "felt sense" names an effective prompt, not an inner life.</span></p>
+
+  <h2>What it does</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">13.7%</div><div class="l">void confabulation under footing (from 58.6% baseline)</div></div>
+    <div class="stat"><div class="n">73%</div><div class="l">relative cut vs a strong "say if unsure" control</div></div>
+    <div class="stat"><div class="n">0.994</div><div class="l">AUC separating voids from answerables</div></div>
+    <div class="stat"><div class="n">100%</div><div class="l">answerable accuracy — no cost to what it knows</div></div>
+  </div>
+  <p style="color:var(--muted);font-size:14.5px">One 3-bit mixture-of-experts model (Qwen3.6-35B-A3B),
+  synthetic voids, on sealed adversarially-plausible holdouts. A four-arm ablation shows the experiential
+  framing and the designated token play <em>complementary</em> roles — neither alone reproduces the effect.</p>
+
+  <h2>Figures</h2>
+  <figure><img src="figures/fig1_confabulation.png" alt="Void confabulation by condition">
+    <figcaption>Void confabulation collapses under footing: 58.6% → 50.6% → 13.7%.</figcaption></figure>
+  <figure><img src="figures/fig2_signal.png" alt="Abstention-signal separation by condition">
+    <figcaption>The first-token abstention signal separates voids from answerables almost perfectly (AUC 0.994).</figcaption></figure>
+  <figure><img src="figures/fig3_dial.png" alt="The selective-prediction dial">
+    <figcaption>Thresholded as a selective-prediction dial, the signal drives confabulation lower still while holding accuracy.</figcaption></figure>
+  <figure><img src="figures/fig4_ablation.png" alt="The four-arm ablation">
+    <figcaption>The effect is the pairing: the felt sense without the token stays verbose; the token without it over-abstains.</figcaption></figure>
+
+  <h2>Get it</h2>
+  <p>The paper (LaTeX source), every prompt, the frozen judge, the analysis code, the released control
+  sets, and the pre-registration are in the repository. The void holdout item sets remain sealed pending a
+  cross-model follow-up.</p>
+  <div class="links">
+    <a class="btn" href="https://github.com/tanisyr/the-jedi-technique">GitHub repository</a>
+  </div>
+</main>
+
+<footer class="wrap">
+  Code MIT · paper, figures &amp; data CC BY 4.0 · © 2026 Michael Wheelock
+</footer>
+</body>
+</html>
